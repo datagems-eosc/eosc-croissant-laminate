@@ -1,5 +1,8 @@
 # croissant-laminate
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24684281.svg)](https://doi.org/10.5281/zenodo.24684281)
+[![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/datagems-eosc/eosc-croissant-laminate/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/datagems-eosc/eosc-croissant-laminate)
+
 `laminate` turns a dataset folder, at any depth, and/or a PostgreSQL database into
 [Croissant 1.1](https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html) metadata, layered with
 the [DataGEMS profile extension](https://datagems.eu/ns/), a published vocabulary. The extension adds column
@@ -232,8 +235,11 @@ detection) are not part of laminate.
 
 ## Citation and support
 
-Cite laminate with [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository"); each release is archived on
-Zenodo with a DOI. Support is best effort through GitHub issues; see [`SUPPORT.md`](SUPPORT.md) and
+Cite laminate as [doi:10.5281/zenodo.24684281](https://doi.org/10.5281/zenodo.24684281) (all versions; each
+release also has its own DOI on that Zenodo page), or use [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this
+repository"). The source code of each release is archived at
+[Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/datagems-eosc/eosc-croissant-laminate)
+(0.3.0: `swh:1:dir:e4148a67397eba5cf9eb73dde22071ff464ce4dc`). Support is best effort through GitHub issues; see [`SUPPORT.md`](SUPPORT.md) and
 [`SECURITY.md`](SECURITY.md).
 
 ## License, notices and funding

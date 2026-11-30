@@ -129,6 +129,8 @@ regenerated: that is intended, so every new dependency is looked at.
 3. The Release workflow checks that every version matches, builds, scans and pushes both images, and publishes the
    GitHub release; Zenodo then archives it and mints a DOI.
 4. Publish the docs for the version (Deploy docs workflow) and update the Tools Hub entry to the new template.
+5. Ask Software Heritage to archive the release ("Save code now", https://archive.softwareheritage.org/save/) and
+   put the new `swh:1:dir:` identifier in `CITATION.cff`, `codemeta.json` and the README.
 
 ## Benchmarks
 

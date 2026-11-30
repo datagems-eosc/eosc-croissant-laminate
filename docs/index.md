@@ -1,5 +1,8 @@
 # laminate
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24684281.svg)](https://doi.org/10.5281/zenodo.24684281)
+[![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/datagems-eosc/eosc-croissant-laminate/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/datagems-eosc/eosc-croissant-laminate)
+
 **laminate turns a dataset folder, or a PostgreSQL or TimescaleDB database, into
 [Croissant 1.1](https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html) metadata**, with per-column
 statistics, JSON-structure and document profiles in the [DataGEMS profile extension](https://datagems.eu/ns/)

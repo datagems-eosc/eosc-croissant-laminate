@@ -19,6 +19,14 @@ contact:
     family-names: Xydas
     email: mxydas@athenarc.gr
     orcid: "https://orcid.org/0000-0002-8057-7023"
+doi: 10.5281/zenodo.24684281
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24684281
+    description: All versions of laminate, archived on Zenodo
+  - type: swh
+    value: "swh:1:dir:e4148a67397eba5cf9eb73dde22071ff464ce4dc"
+    description: Source code of laminate 0.3.0, archived at Software Heritage
 repository-code: "https://github.com/datagems-eosc/eosc-croissant-laminate"
 url: "https://datagems-eosc.github.io/eosc-croissant-laminate/"
 license: MIT

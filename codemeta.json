@@ -5,6 +5,10 @@
   "alternateName": "croissant-laminate",
   "description": "Profiles a folder of data files (CSV, TSV, Excel, JSON, JSON Lines, PDF, text) and PostgreSQL or TimescaleDB databases into Croissant 1.1 metadata with the DataGEMS profile extension (https://datagems.eu/ns/). Runs locally, uses no LLM and makes no network calls at run time.",
   "version": "0.3.0",
+  "identifier": [
+    "https://doi.org/10.5281/zenodo.24684281",
+    "swh:1:dir:e4148a67397eba5cf9eb73dde22071ff464ce4dc;origin=https://github.com/datagems-eosc/eosc-croissant-laminate;visit=swh:1:snp:771b9bff13ce56022f19e970f2f5e212e584c0e4;anchor=swh:1:rev:1a9033158303a931cbb5191b66a810b07047c568"
+  ],
   "datePublished": "2026-11-30",
   "dateModified": "2026-11-30",
   "license": "https://spdx.org/licenses/MIT",
@@ -16,7 +20,15 @@
   "runtimePlatform": "Python 3.10-3.13",
   "operatingSystem": "Linux",
   "applicationCategory": "Data management",
-  "keywords": ["croissant", "dataset metadata", "data profiling", "JSON-LD", "FAIR", "EOSC", "DataGEMS"],
+  "keywords": [
+    "croissant",
+    "dataset metadata",
+    "data profiling",
+    "JSON-LD",
+    "FAIR",
+    "EOSC",
+    "DataGEMS"
+  ],
   "developmentStatus": "active",
   "author": [
     {
@@ -25,16 +37,28 @@
       "givenName": "Mike",
       "familyName": "Xydas",
       "email": "mxydas@athenarc.gr",
-      "affiliation": {"@type": "Organization", "name": "Athena Research Center"}
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Athena Research Center"
+      }
     },
-    {"@type": "Organization", "name": "DataGEMS contributors"}
+    {
+      "@type": "Organization",
+      "name": "DataGEMS contributors"
+    }
   ],
-  "maintainer": {"@id": "https://orcid.org/0000-0002-8057-7023"},
+  "maintainer": {
+    "@id": "https://orcid.org/0000-0002-8057-7023"
+  },
   "funding": {
     "@type": "Grant",
     "identifier": "101188416",
     "name": "DataGEMS: Data Discovery Platform with Generalized Exploratory, Management, and Search Capabilities",
-    "funder": {"@type": "Organization", "name": "European Commission", "@id": "https://ror.org/00k4n6c32"}
+    "funder": {
+      "@type": "Organization",
+      "name": "European Commission",
+      "@id": "https://ror.org/00k4n6c32"
+    }
   },
   "softwareRequirements": "https://github.com/datagems-eosc/eosc-croissant-laminate/blob/main/pyproject.toml"
 }
