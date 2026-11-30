@@ -1,0 +1,1190 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "dg": "https://datagems.eu/ns/",
+    "wd": "https://www.wikidata.org/wiki/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "description": {
+      "@container": "@language"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "name": {
+      "@container": "@language"
+    },
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "doi": "dg:doi",
+    "fieldOfScience": "dg:fieldOfScience",
+    "country": "dg:country",
+    "sample": "dg:sample",
+    "statistics": "dg:statistics",
+    "rowCount": "dg:rowCount",
+    "mean": "dg:mean",
+    "median": "dg:median",
+    "standardDeviation": "dg:standardDeviation",
+    "min": "dg:min",
+    "max": "dg:max",
+    "missingCount": "dg:missingCount",
+    "missingPercentage": "dg:missingPercentage",
+    "histogram": "dg:histogram",
+    "uniqueCount": "dg:uniqueCount",
+    "variance": "dg:variance",
+    "range": "dg:range",
+    "percentile05": "dg:percentile05",
+    "percentile95": "dg:percentile95",
+    "generatedAt": "dg:generatedAt",
+    "jsonTypes": "dg:jsonTypes",
+    "topValues": "dg:topValues",
+    "recordPath": "dg:recordPath",
+    "jsonShape": "dg:jsonShape",
+    "recordCount": "dg:recordCount",
+    "maxDepth": "dg:maxDepth",
+    "schemaConsistencyPercentage": "dg:schemaConsistencyPercentage",
+    "numLines": "dg:numLines",
+    "numWords": "dg:numWords",
+    "numCharacters": "dg:numCharacters",
+    "numParagraphs": "dg:numParagraphs",
+    "avgSentenceLength": "dg:avgSentenceLength",
+    "fleschKincaidGrade": "dg:fleschKincaidGrade",
+    "pagesCount": "dg:pagesCount",
+    "creationDate": "dg:creationDate",
+    "modificationDate": "dg:modificationDate"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "https://datagems.eu/ns/"
+  ],
+  "name": "Example weather stations",
+  "description": "Hourly observations from 40 weather stations, with station metadata and documentation.",
+  "version": "1.2.0",
+  "license": "CC-BY-4.0",
+  "url": "https://example.org/weather",
+  "citeAs": "Example Weather Service (2026). Example weather stations.",
+  "datePublished": "2026-11-01",
+  "keywords": [
+    "weather",
+    "stations"
+  ],
+  "inLanguage": [
+    "en"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileSet",
+      "@id": "fileset/docs",
+      "name": "docs",
+      "contentUrl": "docs",
+      "contentSize": "1402 B",
+      "encodingFormat": "text/plain",
+      "includes": "docs/*"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "fileset/observations",
+      "name": "observations",
+      "contentUrl": "observations",
+      "contentSize": "21206 B",
+      "encodingFormat": "application/jsonlines",
+      "includes": "observations/*"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/maintenance.xlsx",
+      "name": "maintenance.xlsx",
+      "contentUrl": "maintenance.xlsx",
+      "contentSize": "4961 B",
+      "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "7e0a9ceffdcb3655eb7d9f8b6c9599a6b107176c77e7a43adb3c457d6a79ac5f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/regions.json",
+      "name": "regions.json",
+      "contentUrl": "regions.json",
+      "contentSize": "835 B",
+      "encodingFormat": "application/json",
+      "sha256": "f6da26f5aac54308f5de3152ff850dd40d8cd2b081f5021bfd3af7b306909081"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/stations.csv",
+      "name": "stations.csv",
+      "contentUrl": "stations.csv",
+      "contentSize": "1494 B",
+      "encodingFormat": "text/csv",
+      "sha256": "74363b9f1ed418ddfac7d5b075af4463ee2e1ba54192568c6fa456bc1f580b4f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/docs/README.txt",
+      "name": "README.txt",
+      "contentUrl": "docs/README.txt",
+      "contentSize": "172 B",
+      "encodingFormat": "text/plain",
+      "sha256": "9864b892a2354f08e59867e651f88b08dbf7a36babfc6dd10fa6dc6a07c1f6d9"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/docs/handbook.pdf",
+      "name": "handbook.pdf",
+      "contentUrl": "docs/handbook.pdf",
+      "contentSize": "1158 B",
+      "encodingFormat": "application/pdf",
+      "sha256": "5d0f99d835024a6504503242e4ac2995218d8f7f5c4018c51d643aa24315ce68"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/docs/map.png",
+      "name": "map.png",
+      "contentUrl": "docs/map.png",
+      "contentSize": "72 B",
+      "encodingFormat": "image/png",
+      "sha256": "8c6806d8d6093084661ba908761d0bc076628c282907d140abe683606d5c0fdd"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/observations/2026-10.jsonl",
+      "name": "2026-10.jsonl",
+      "contentUrl": "observations/2026-10.jsonl",
+      "contentSize": "21206 B",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "47d0c1c998dd27294da4d916c3fefe3b4ca3b8351ca3cef4d42f6053ad1dadf1"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file/maintenance.xlsx/sheet/Visits",
+      "name": "Visits",
+      "containedIn": {
+        "@id": "file/maintenance.xlsx"
+      },
+      "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "recordset/file/maintenance.xlsx/sheet/Visits",
+      "name": "Visits",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/station_id",
+          "name": "station_id",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "file/maintenance.xlsx"
+            },
+            "extract": {
+              "column": "station_id"
+            }
+          },
+          "sample": [
+            3,
+            7,
+            7,
+            12
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/station_id/statistics",
+            "rowCount": 4,
+            "mean": 7.25,
+            "median": 7.0,
+            "standardDeviation": 3.685557397915997,
+            "min": 3.0,
+            "max": 12.0,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [2.991, 3.9], \"count\": 1}, {\"binRange\": [3.9, 4.8], \"count\": 0}, {\"binRange\": [4.8, 5.7], \"count\": 0}, {\"binRange\": [5.7, 6.6], \"count\": 0}, {\"binRange\": [6.6, 7.5], \"count\": 2}, {\"binRange\": [7.5, 8.4], \"count\": 0}, {\"binRange\": [8.4, 9.3], \"count\": 0}, {\"binRange\": [9.3, 10.2], \"count\": 0}, {\"binRange\": [10.2, 11.1], \"count\": 0}, {\"binRange\": [11.1, 12.0], \"count\": 1}]",
+            "uniqueCount": 3,
+            "variance": 13.583333333333334,
+            "range": 9.0,
+            "percentile05": 3.6,
+            "percentile95": 11.249999999999998,
+            "generatedAt": "2026-11-27T00:00:00+00:00"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/date",
+          "name": "date",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "file/maintenance.xlsx"
+            },
+            "extract": {
+              "column": "date"
+            }
+          },
+          "sample": [
+            "2026-03-02",
+            "2026-04-11",
+            "2026-09-30",
+            "2026-10-05"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/date/statistics",
+            "rowCount": 4,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 4
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/cost_eur",
+          "name": "cost_eur",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "file/maintenance.xlsx"
+            },
+            "extract": {
+              "column": "cost_eur"
+            }
+          },
+          "sample": [
+            120.0,
+            85.5,
+            240.0
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/cost_eur/statistics",
+            "rowCount": 3,
+            "mean": 148.5,
+            "median": 120.0,
+            "standardDeviation": 81.09716394547962,
+            "min": 85.5,
+            "max": 240.0,
+            "missingCount": 1,
+            "missingPercentage": 25.0,
+            "histogram": "[{\"binRange\": [85.3455, 100.95], \"count\": 1}, {\"binRange\": [100.95, 116.4], \"count\": 0}, {\"binRange\": [116.4, 131.85], \"count\": 1}, {\"binRange\": [131.85, 147.3], \"count\": 0}, {\"binRange\": [147.3, 162.75], \"count\": 0}, {\"binRange\": [162.75, 178.2], \"count\": 0}, {\"binRange\": [178.2, 193.64999999999998], \"count\": 0}, {\"binRange\": [193.64999999999998, 209.1], \"count\": 0}, {\"binRange\": [209.1, 224.54999999999998], \"count\": 0}, {\"binRange\": [224.54999999999998, 240.0], \"count\": 1}]",
+            "uniqueCount": 3,
+            "variance": 6576.75,
+            "range": 154.5,
+            "percentile05": 88.95,
+            "percentile95": 228.0,
+            "generatedAt": "2026-11-27T00:00:00+00:00"
+          }
+        }
+      ],
+      "examples": {
+        "station_id": [
+          3,
+          7,
+          7,
+          12
+        ],
+        "date": [
+          "2026-03-02",
+          "2026-04-11",
+          "2026-09-30",
+          "2026-10-05"
+        ],
+        "cost_eur": [
+          120.0,
+          85.5,
+          240.0,
+          null
+        ]
+      }
+    },
+    {
+      "@type": [
+        "cr:RecordSet",
+        "dg:JsonRecordSet"
+      ],
+      "@id": "recordset/file/regions.json",
+      "name": "regions",
+      "recordPath": "$.regions[*]",
+      "jsonShape": "wrapped_records",
+      "recordCount": 8,
+      "maxDepth": 2,
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/regions.json/field/code",
+          "name": "code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file/regions.json"
+            },
+            "extract": {
+              "jsonPath": "$.regions[*].code"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/regions.json/field/code/statistics",
+            "rowCount": 8,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 8,
+            "jsonTypes": "{\"string\": 8}"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/regions.json/field/name",
+          "name": "name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file/regions.json"
+            },
+            "extract": {
+              "jsonPath": "$.regions[*].name"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            "Region 0",
+            "Region 1",
+            "Region 2",
+            "Region 3",
+            "Region 4",
+            "Region 5",
+            "Region 6",
+            "Region 7"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/regions.json/field/name/statistics",
+            "rowCount": 8,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 8,
+            "jsonTypes": "{\"string\": 8}"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/regions.json/field/centre.lat",
+          "name": "centre.lat",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "file/regions.json"
+            },
+            "extract": {
+              "jsonPath": "$.regions[*].centre.lat"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            37.5,
+            37.6,
+            37.7,
+            37.8,
+            37.9,
+            38.0,
+            38.1,
+            38.2
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/regions.json/field/centre.lat/statistics",
+            "rowCount": 8,
+            "mean": 37.85,
+            "median": 37.849999999999994,
+            "standardDeviation": 0.24494897427831816,
+            "min": 37.5,
+            "max": 38.2,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [37.4993, 37.57], \"count\": 1}, {\"binRange\": [37.57, 37.64], \"count\": 1}, {\"binRange\": [37.64, 37.71], \"count\": 1}, {\"binRange\": [37.71, 37.78], \"count\": 0}, {\"binRange\": [37.78, 37.85], \"count\": 1}, {\"binRange\": [37.85, 37.92], \"count\": 1}, {\"binRange\": [37.92, 37.99], \"count\": 0}, {\"binRange\": [37.99, 38.06], \"count\": 1}, {\"binRange\": [38.06, 38.13], \"count\": 1}, {\"binRange\": [38.13, 38.2], \"count\": 1}]",
+            "uniqueCount": 8,
+            "variance": 0.06000000000000018,
+            "range": 0.7000000000000028,
+            "percentile05": 37.535000000000004,
+            "percentile95": 38.165,
+            "generatedAt": "2026-11-27T00:00:00+00:00",
+            "jsonTypes": "{\"number\": 8}"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/regions.json/field/centre.lon",
+          "name": "centre.lon",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "file/regions.json"
+            },
+            "extract": {
+              "jsonPath": "$.regions[*].centre.lon"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            22.0,
+            22.1,
+            22.2,
+            22.3,
+            22.4,
+            22.5,
+            22.6,
+            22.7
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/regions.json/field/centre.lon/statistics",
+            "rowCount": 8,
+            "mean": 22.349999999999998,
+            "median": 22.35,
+            "standardDeviation": 0.24494897427831766,
+            "min": 22.0,
+            "max": 22.7,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [21.9993, 22.07], \"count\": 1}, {\"binRange\": [22.07, 22.14], \"count\": 1}, {\"binRange\": [22.14, 22.21], \"count\": 1}, {\"binRange\": [22.21, 22.28], \"count\": 0}, {\"binRange\": [22.28, 22.35], \"count\": 1}, {\"binRange\": [22.35, 22.419999999999998], \"count\": 1}, {\"binRange\": [22.419999999999998, 22.49], \"count\": 0}, {\"binRange\": [22.49, 22.56], \"count\": 1}, {\"binRange\": [22.56, 22.63], \"count\": 1}, {\"binRange\": [22.63, 22.7], \"count\": 1}]",
+            "uniqueCount": 8,
+            "variance": 0.05999999999999993,
+            "range": 0.6999999999999993,
+            "percentile05": 22.035,
+            "percentile95": 22.665,
+            "generatedAt": "2026-11-27T00:00:00+00:00",
+            "jsonTypes": "{\"number\": 8}"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "code": "R0",
+          "name": "Region 0",
+          "centre": {
+            "lat": 37.5,
+            "lon": 22.0
+          }
+        },
+        {
+          "code": "R1",
+          "name": "Region 1",
+          "centre": {
+            "lat": 37.6,
+            "lon": 22.1
+          }
+        },
+        {
+          "code": "R2",
+          "name": "Region 2",
+          "centre": {
+            "lat": 37.7,
+            "lon": 22.2
+          }
+        }
+      ],
+      "schemaConsistencyPercentage": 100.0
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "recordset/file/stations.csv",
+      "name": "stations",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/stations.csv/field/station_id",
+          "name": "station_id",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "file/stations.csv"
+            },
+            "extract": {
+              "column": "station_id"
+            }
+          },
+          "sample": [
+            1,
+            18,
+            26,
+            4,
+            5,
+            31,
+            22,
+            11,
+            9,
+            40
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/stations.csv/field/station_id/statistics",
+            "rowCount": 40,
+            "mean": 20.5,
+            "median": 20.5,
+            "standardDeviation": 11.69045194450012,
+            "min": 1.0,
+            "max": 40.0,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [0.961, 4.9], \"count\": 4}, {\"binRange\": [4.9, 8.8], \"count\": 4}, {\"binRange\": [8.8, 12.7], \"count\": 4}, {\"binRange\": [12.7, 16.6], \"count\": 4}, {\"binRange\": [16.6, 20.5], \"count\": 4}, {\"binRange\": [20.5, 24.4], \"count\": 4}, {\"binRange\": [24.4, 28.3], \"count\": 4}, {\"binRange\": [28.3, 32.2], \"count\": 4}, {\"binRange\": [32.2, 36.1], \"count\": 4}, {\"binRange\": [36.1, 40.0], \"count\": 4}]",
+            "uniqueCount": 40,
+            "variance": 136.66666666666666,
+            "range": 39.0,
+            "percentile05": 2.95,
+            "percentile95": 38.05,
+            "generatedAt": "2026-11-27T00:00:00+00:00"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/stations.csv/field/name",
+          "name": "name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file/stations.csv"
+            },
+            "extract": {
+              "column": "name"
+            }
+          },
+          "sample": [
+            "Station 1",
+            "Station 20",
+            "Station 31",
+            "Station 36",
+            "Station 33",
+            "Station 18",
+            "Station 34",
+            "Station 8",
+            "Station 29",
+            "Station 12"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/stations.csv/field/name/statistics",
+            "rowCount": 40,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 40
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/stations.csv/field/elevation_m",
+          "name": "elevation_m",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "file/stations.csv"
+            },
+            "extract": {
+              "column": "elevation_m"
+            }
+          },
+          "sample": [
+            1395.0,
+            195.0,
+            232.5,
+            1020.0,
+            982.5,
+            720.0,
+            945.0,
+            420.0,
+            1095.0,
+            570.0
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/stations.csv/field/elevation_m/statistics",
+            "rowCount": 40,
+            "mean": 888.75,
+            "median": 888.75,
+            "standardDeviation": 438.39194791875457,
+            "min": 157.5,
+            "max": 1620.0,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [156.0375, 303.75], \"count\": 4}, {\"binRange\": [303.75, 450.0], \"count\": 4}, {\"binRange\": [450.0, 596.25], \"count\": 4}, {\"binRange\": [596.25, 742.5], \"count\": 4}, {\"binRange\": [742.5, 888.75], \"count\": 4}, {\"binRange\": [888.75, 1035.0], \"count\": 4}, {\"binRange\": [1035.0, 1181.25], \"count\": 4}, {\"binRange\": [1181.25, 1327.5], \"count\": 4}, {\"binRange\": [1327.5, 1473.75], \"count\": 4}, {\"binRange\": [1473.75, 1620.0], \"count\": 4}]",
+            "uniqueCount": 40,
+            "variance": 192187.5,
+            "range": 1462.5,
+            "percentile05": 230.625,
+            "percentile95": 1546.875,
+            "generatedAt": "2026-11-27T00:00:00+00:00"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/stations.csv/field/opened",
+          "name": "opened",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "file/stations.csv"
+            },
+            "extract": {
+              "column": "opened"
+            }
+          },
+          "sample": [
+            "2019-01-01",
+            "2019-01-01",
+            "2019-12-01",
+            "2019-12-01",
+            "2019-06-01",
+            "2019-07-01",
+            "2019-05-01",
+            "2019-09-01",
+            "2019-05-01",
+            "2019-07-01"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/stations.csv/field/opened/statistics",
+            "rowCount": 40,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 12
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/stations.csv/field/active",
+          "name": "active",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "file/stations.csv"
+            },
+            "extract": {
+              "column": "active"
+            }
+          },
+          "sample": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/stations.csv/field/active/statistics",
+            "rowCount": 40,
+            "mean": 0.675,
+            "median": 1.0,
+            "standardDeviation": 0.47434164902525683,
+            "min": 0.0,
+            "max": 1.0,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [-0.001, 0.1], \"count\": 13}, {\"binRange\": [0.1, 0.2], \"count\": 0}, {\"binRange\": [0.2, 0.30000000000000004], \"count\": 0}, {\"binRange\": [0.30000000000000004, 0.4], \"count\": 0}, {\"binRange\": [0.4, 0.5], \"count\": 0}, {\"binRange\": [0.5, 0.6000000000000001], \"count\": 0}, {\"binRange\": [0.6000000000000001, 0.7000000000000001], \"count\": 0}, {\"binRange\": [0.7000000000000001, 0.8], \"count\": 0}, {\"binRange\": [0.8, 0.9], \"count\": 0}, {\"binRange\": [0.9, 1.0], \"count\": 27}]",
+            "uniqueCount": 2,
+            "variance": 0.22499999999999995,
+            "range": 1.0,
+            "generatedAt": "2026-11-27T00:00:00+00:00"
+          }
+        }
+      ],
+      "examples": {
+        "station_id": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "name": [
+          "Station 1",
+          "Station 2",
+          "Station 3",
+          "Station 4",
+          "Station 5",
+          "Station 6",
+          "Station 7",
+          "Station 8",
+          "Station 9",
+          "Station 10",
+          "Station 11",
+          "Station 12",
+          "Station 13",
+          "Station 14",
+          "Station 15",
+          "Station 16",
+          "Station 17",
+          "Station 18",
+          "Station 19",
+          "Station 20",
+          "Station 21",
+          "Station 22",
+          "Station 23",
+          "Station 24",
+          "Station 25",
+          "Station 26",
+          "Station 27",
+          "Station 28",
+          "Station 29",
+          "Station 30"
+        ],
+        "elevation_m": [
+          157.5,
+          195.0,
+          232.5,
+          270.0,
+          307.5,
+          345.0,
+          382.5,
+          420.0,
+          457.5,
+          495.0,
+          532.5,
+          570.0,
+          607.5,
+          645.0,
+          682.5,
+          720.0,
+          757.5,
+          795.0,
+          832.5,
+          870.0,
+          907.5,
+          945.0,
+          982.5,
+          1020.0,
+          1057.5,
+          1095.0,
+          1132.5,
+          1170.0,
+          1207.5,
+          1245.0
+        ],
+        "opened": [
+          "2019-02-01",
+          "2019-03-01",
+          "2019-04-01",
+          "2019-05-01",
+          "2019-06-01",
+          "2019-07-01",
+          "2019-08-01",
+          "2019-09-01",
+          "2019-10-01",
+          "2019-11-01",
+          "2019-12-01",
+          "2019-01-01",
+          "2019-02-01",
+          "2019-03-01",
+          "2019-04-01",
+          "2019-05-01",
+          "2019-06-01",
+          "2019-07-01",
+          "2019-08-01",
+          "2019-09-01",
+          "2019-10-01",
+          "2019-11-01",
+          "2019-12-01",
+          "2019-01-01",
+          "2019-02-01",
+          "2019-03-01",
+          "2019-04-01",
+          "2019-05-01",
+          "2019-06-01",
+          "2019-07-01"
+        ],
+        "active": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "@type": [
+        "cr:RecordSet",
+        "dg:TextFileRecordSet"
+      ],
+      "@id": "recordset/file/docs/README.txt",
+      "name": "README",
+      "source": {
+        "@type": "cr:FileObject",
+        "@id": "file/docs/README.txt"
+      },
+      "dg:language": "en",
+      "numLines": 3,
+      "numWords": 25,
+      "numCharacters": 172,
+      "avgSentenceLength": 4.166666666666667,
+      "numParagraphs": 2,
+      "fleschKincaidGrade": 12.939
+    },
+    {
+      "@type": [
+        "cr:RecordSet",
+        "dg:PdfRecordSet"
+      ],
+      "@id": "recordset/file/docs/handbook.pdf",
+      "name": "handbook.pdf",
+      "source": {
+        "@type": "cr:FileObject",
+        "@id": "file/docs/handbook.pdf"
+      },
+      "dg:title": "Station network handbook",
+      "dg:author": "Example Weather Service",
+      "dg:producer": "pikepdf",
+      "creationDate": "D:20260115093000Z",
+      "pagesCount": 3
+    },
+    {
+      "@type": [
+        "cr:RecordSet",
+        "dg:JsonRecordSet"
+      ],
+      "@id": "recordset/file/observations/2026-10.jsonl",
+      "name": "2026-10",
+      "recordPath": "$",
+      "jsonShape": "json_lines",
+      "recordCount": 200,
+      "maxDepth": 2,
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/observations/2026-10.jsonl/field/station_id",
+          "name": "station_id",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "file/observations/2026-10.jsonl"
+            },
+            "extract": {
+              "column": "station_id"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            24,
+            18,
+            37,
+            13,
+            19,
+            29,
+            6,
+            26,
+            37,
+            10
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/observations/2026-10.jsonl/field/station_id/statistics",
+            "rowCount": 200,
+            "mean": 20.5,
+            "median": 20.5,
+            "standardDeviation": 11.57236354380339,
+            "min": 1.0,
+            "max": 40.0,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [0.961, 4.9], \"count\": 20}, {\"binRange\": [4.9, 8.8], \"count\": 20}, {\"binRange\": [8.8, 12.7], \"count\": 20}, {\"binRange\": [12.7, 16.6], \"count\": 20}, {\"binRange\": [16.6, 20.5], \"count\": 20}, {\"binRange\": [20.5, 24.4], \"count\": 20}, {\"binRange\": [24.4, 28.3], \"count\": 20}, {\"binRange\": [28.3, 32.2], \"count\": 20}, {\"binRange\": [32.2, 36.1], \"count\": 20}, {\"binRange\": [36.1, 40.0], \"count\": 20}]",
+            "uniqueCount": 40,
+            "variance": 133.91959798994975,
+            "range": 39.0,
+            "percentile05": 2.950000000000001,
+            "percentile95": 38.04999999999998,
+            "generatedAt": "2026-11-27T00:00:00+00:00",
+            "jsonTypes": "{\"integer\": 200}"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/observations/2026-10.jsonl/field/time",
+          "name": "time",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileObject": {
+              "@id": "file/observations/2026-10.jsonl"
+            },
+            "extract": {
+              "column": "time"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            "2026-10-24T23:00:00Z",
+            "2026-10-21T08:00:00Z",
+            "2026-10-18T17:00:00Z",
+            "2026-10-28T07:00:00Z",
+            "2026-10-02T05:00:00Z",
+            "2026-10-02T09:00:00Z",
+            "2026-10-15T18:00:00Z",
+            "2026-10-11T10:00:00Z",
+            "2026-10-10T21:00:00Z",
+            "2026-10-25T16:00:00Z"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/observations/2026-10.jsonl/field/time/statistics",
+            "rowCount": 200,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 168,
+            "jsonTypes": "{\"string\": 200}"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/observations/2026-10.jsonl/field/temperature",
+          "name": "temperature",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "file/observations/2026-10.jsonl"
+            },
+            "extract": {
+              "column": "temperature"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            16.2,
+            18.0,
+            13.2,
+            13.8,
+            18.0,
+            19.8,
+            14.4,
+            18.6,
+            16.2,
+            13.2
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/observations/2026-10.jsonl/field/temperature/statistics",
+            "rowCount": 200,
+            "mean": 16.722,
+            "median": 16.8,
+            "standardDeviation": 2.92167708430015,
+            "min": 12.0,
+            "max": 21.6,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "histogram": "[{\"binRange\": [11.9904, 12.96], \"count\": 24}, {\"binRange\": [12.96, 13.92], \"count\": 24}, {\"binRange\": [13.92, 14.88], \"count\": 12}, {\"binRange\": [14.88, 15.84], \"count\": 24}, {\"binRange\": [15.84, 16.8], \"count\": 24}, {\"binRange\": [16.8, 17.76], \"count\": 12}, {\"binRange\": [17.76, 18.720000000000002], \"count\": 24}, {\"binRange\": [18.720000000000002, 19.68], \"count\": 12}, {\"binRange\": [19.68, 20.64], \"count\": 22}, {\"binRange\": [20.64, 21.6], \"count\": 22}]",
+            "uniqueCount": 17,
+            "variance": 8.536196984924624,
+            "range": 9.600000000000001,
+            "percentile05": 12.0,
+            "percentile95": 21.6,
+            "generatedAt": "2026-11-27T00:00:00+00:00",
+            "jsonTypes": "{\"number\": 200}"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/observations/2026-10.jsonl/field/flags%5B%2A%5D",
+          "name": "flags[*]",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file/observations/2026-10.jsonl"
+            },
+            "extract": {
+              "jsonPath": "$.flags[*]"
+            }
+          },
+          "isArray": true,
+          "sample": [
+            "estimated",
+            "estimated",
+            "estimated",
+            "estimated",
+            "estimated",
+            "estimated",
+            "estimated",
+            "estimated",
+            "estimated",
+            "estimated"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/observations/2026-10.jsonl/field/flags%5B%2A%5D/statistics",
+            "rowCount": 23,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 1,
+            "jsonTypes": "{\"string\": 23}",
+            "topValues": "[{\"value\": \"estimated\", \"count\": 23}]"
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordset/file/observations/2026-10.jsonl/field/quality",
+          "name": "quality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file/observations/2026-10.jsonl"
+            },
+            "extract": {
+              "column": "quality"
+            }
+          },
+          "isArray": false,
+          "sample": [
+            "good",
+            "suspect",
+            "good",
+            "good",
+            "suspect",
+            "suspect",
+            "suspect",
+            "good",
+            "good",
+            "suspect"
+          ],
+          "statistics": {
+            "@type": "dg:ColumnStatistics",
+            "@id": "recordset/file/observations/2026-10.jsonl/field/quality/statistics",
+            "rowCount": 200,
+            "missingCount": 0,
+            "missingPercentage": 0.0,
+            "uniqueCount": 2,
+            "jsonTypes": "{\"string\": 200}",
+            "topValues": "[{\"value\": \"good\", \"count\": 134}, {\"value\": \"suspect\", \"count\": 66}]"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "station_id": 1,
+          "time": "2026-10-01T00:00:00Z",
+          "temperature": 12.0,
+          "flags": [
+            "estimated"
+          ],
+          "quality": "good"
+        },
+        {
+          "station_id": 2,
+          "time": "2026-10-02T01:00:00Z",
+          "temperature": 12.6,
+          "flags": [],
+          "quality": "good"
+        },
+        {
+          "station_id": 3,
+          "time": "2026-10-03T02:00:00Z",
+          "temperature": 13.2,
+          "flags": [],
+          "quality": "suspect"
+        }
+      ],
+      "schemaConsistencyPercentage": 100.0
+    }
+  ]
+}

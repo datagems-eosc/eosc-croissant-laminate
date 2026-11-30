@@ -1,0 +1,96 @@
+{
+  "@type": "cr:RecordSet",
+  "@id": "recordset/database/weather/table/stations",
+  "name": "stations",
+  "field": [
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/database/weather/table/stations/field/id",
+      "name": "id",
+      "dataType": "sc:Integer",
+      "source": {
+        "fileObject": {
+          "@id": "database/weather/table/stations"
+        },
+        "extract": {
+          "column": "id"
+        }
+      },
+      "sample": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/database/weather/table/stations/field/name",
+      "name": "name",
+      "dataType": "sc:Text",
+      "source": {
+        "fileObject": {
+          "@id": "database/weather/table/stations"
+        },
+        "extract": {
+          "column": "name"
+        }
+      },
+      "sample": [
+        "Station 1",
+        "Station 10",
+        "Station 11"
+      ]
+    },
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/database/weather/table/stations/field/elevation",
+      "name": "elevation",
+      "dataType": "sc:Float",
+      "source": {
+        "fileObject": {
+          "@id": "database/weather/table/stations"
+        },
+        "extract": {
+          "column": "elevation"
+        }
+      },
+      "sample": [
+        "12.5",
+        "25.0",
+        "37.5"
+      ]
+    }
+  ],
+  "examples": {
+    "id": [
+      1,
+      2,
+      3
+    ],
+    "name": [
+      "Station 1",
+      "Station 2",
+      "Station 3"
+    ],
+    "elevation": [
+      12.5,
+      25.0,
+      37.5
+    ],
+    "opened": [
+      "2020-01-02",
+      "2020-01-03",
+      "2020-01-04"
+    ],
+    "active": [
+      false,
+      true,
+      false
+    ],
+    "code": [
+      "99e0bbf3-707e-4cac-827b-cc228c7331a7",
+      "b080c78c-b28d-4c15-82dd-1e0a76ac5376",
+      "39547bee-10ca-423d-9177-317801f62a8d"
+    ]
+  }
+}

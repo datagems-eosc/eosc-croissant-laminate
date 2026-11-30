@@ -1,0 +1,100 @@
+{
+  "@type": [
+    "cr:RecordSet",
+    "dg:JsonRecordSet"
+  ],
+  "@id": "recordset/file/observations/2026-10.jsonl",
+  "name": "2026-10",
+  "recordPath": "$",
+  "jsonShape": "json_lines",
+  "recordCount": 200,
+  "maxDepth": 2,
+  "field": [
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/file/observations/2026-10.jsonl/field/flags%5B%2A%5D",
+      "name": "flags[*]",
+      "dataType": "sc:Text",
+      "source": {
+        "fileObject": {
+          "@id": "file/observations/2026-10.jsonl"
+        },
+        "extract": {
+          "jsonPath": "$.flags[*]"
+        }
+      },
+      "isArray": true,
+      "sample": [
+        "estimated",
+        "estimated",
+        "estimated"
+      ],
+      "statistics": {
+        "@type": "dg:ColumnStatistics",
+        "@id": "recordset/file/observations/2026-10.jsonl/field/flags%5B%2A%5D/statistics",
+        "rowCount": 23,
+        "missingCount": 0,
+        "missingPercentage": 0.0,
+        "uniqueCount": 1,
+        "jsonTypes": "{\"string\": 23}",
+        "topValues": "[{\"value\": \"estimated\", \"count\": 23}]"
+      }
+    },
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/file/observations/2026-10.jsonl/field/quality",
+      "name": "quality",
+      "dataType": "sc:Text",
+      "source": {
+        "fileObject": {
+          "@id": "file/observations/2026-10.jsonl"
+        },
+        "extract": {
+          "column": "quality"
+        }
+      },
+      "isArray": false,
+      "sample": [
+        "good",
+        "suspect",
+        "good"
+      ],
+      "statistics": {
+        "@type": "dg:ColumnStatistics",
+        "@id": "recordset/file/observations/2026-10.jsonl/field/quality/statistics",
+        "rowCount": 200,
+        "missingCount": 0,
+        "missingPercentage": 0.0,
+        "uniqueCount": 2,
+        "jsonTypes": "{\"string\": 200}",
+        "topValues": "[{\"value\": \"good\", \"count\": 134}, {\"value\": \"suspect\", \"count\": 66}]"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "station_id": 1,
+      "time": "2026-10-01T00:00:00Z",
+      "temperature": 12.0,
+      "flags": [
+        "estimated"
+      ],
+      "quality": "good"
+    },
+    {
+      "station_id": 2,
+      "time": "2026-10-02T01:00:00Z",
+      "temperature": 12.6,
+      "flags": [],
+      "quality": "good"
+    },
+    {
+      "station_id": 3,
+      "time": "2026-10-03T02:00:00Z",
+      "temperature": 13.2,
+      "flags": [],
+      "quality": "suspect"
+    }
+  ],
+  "schemaConsistencyPercentage": 100.0
+}

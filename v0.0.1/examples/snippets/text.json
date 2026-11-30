@@ -1,0 +1,19 @@
+{
+  "@type": [
+    "cr:RecordSet",
+    "dg:TextFileRecordSet"
+  ],
+  "@id": "recordset/file/docs/README.txt",
+  "name": "README",
+  "source": {
+    "@type": "cr:FileObject",
+    "@id": "file/docs/README.txt"
+  },
+  "dg:language": "en",
+  "numLines": 3,
+  "numWords": 25,
+  "numCharacters": 172,
+  "avgSentenceLength": 4.166666666666667,
+  "numParagraphs": 2,
+  "fleschKincaidGrade": 12.939
+}

@@ -1,0 +1,10 @@
+{
+  "@type": "cr:FileObject",
+  "@id": "database/weather/table/stations",
+  "name": "stations",
+  "containedIn": {
+    "@id": "database/weather"
+  },
+  "contentUrl": "weather.public.stations",
+  "encodingFormat": "text/sql"
+}

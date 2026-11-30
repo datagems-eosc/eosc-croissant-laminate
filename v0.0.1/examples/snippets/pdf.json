@@ -1,0 +1,17 @@
+{
+  "@type": [
+    "cr:RecordSet",
+    "dg:PdfRecordSet"
+  ],
+  "@id": "recordset/file/docs/handbook.pdf",
+  "name": "handbook.pdf",
+  "source": {
+    "@type": "cr:FileObject",
+    "@id": "file/docs/handbook.pdf"
+  },
+  "dg:title": "Station network handbook",
+  "dg:author": "Example Weather Service",
+  "dg:producer": "pikepdf",
+  "creationDate": "D:20260115093000Z",
+  "pagesCount": 3
+}

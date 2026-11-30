@@ -1,0 +1,9 @@
+{
+  "@type": "cr:FileObject",
+  "@id": "file/stations.csv",
+  "name": "stations.csv",
+  "contentUrl": "stations.csv",
+  "contentSize": "1494 B",
+  "encodingFormat": "text/csv",
+  "sha256": "74363b9f1ed418ddfac7d5b075af4463ee2e1ba54192568c6fa456bc1f580b4f"
+}

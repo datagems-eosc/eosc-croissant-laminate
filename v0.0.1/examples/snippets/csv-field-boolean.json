@@ -1,0 +1,36 @@
+{
+  "@type": "cr:Field",
+  "@id": "recordset/file/stations.csv/field/active",
+  "name": "active",
+  "dataType": "sc:Boolean",
+  "source": {
+    "fileObject": {
+      "@id": "file/stations.csv"
+    },
+    "extract": {
+      "column": "active"
+    }
+  },
+  "sample": [
+    true,
+    true,
+    false
+  ],
+  "statistics": {
+    "@type": "dg:ColumnStatistics",
+    "@id": "recordset/file/stations.csv/field/active/statistics",
+    "rowCount": 40,
+    "mean": 0.675,
+    "median": 1.0,
+    "standardDeviation": 0.47434164902525683,
+    "min": 0.0,
+    "max": 1.0,
+    "missingCount": 0,
+    "missingPercentage": 0.0,
+    "histogram": "[{\"binRange\": [-0.001, 0.1], \"count\": 13}, {\"binRange\": [0.1, 0.2], \"count\": 0}, {\"binRange\": [0.2, 0.30000000000000004], \"count\": 0}, {\"binRange\": [0.30000000000000004, 0.4], \"count\": 0}, {\"binRange\": [0.4, 0.5], \"count\": 0}, {\"binRange\": [0.5, 0.6000000000000001], \"count\": 0}, {\"binRange\": [0.6000000000000001, 0.7000000000000001], \"count\": 0}, {\"binRange\": [0.7000000000000001, 0.8], \"count\": 0}, {\"binRange\": [0.8, 0.9], \"count\": 0}, {\"binRange\": [0.9, 1.0], \"count\": 27}]",
+    "uniqueCount": 2,
+    "variance": 0.22499999999999995,
+    "range": 1.0,
+    "generatedAt": "2026-11-27T00:00:00+00:00"
+  }
+}
