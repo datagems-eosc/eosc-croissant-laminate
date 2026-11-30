@@ -3,7 +3,7 @@
 All notable changes. Versions follow [semantic versioning](https://semver.org/). Changes to what a profile
 contains are listed under **Output changes**, with before and after, because other tools read profiles.
 
-## 0.2.0 (unreleased): correctness, privacy and hygiene
+## 0.2.0 (30/11/2026): correctness, privacy and hygiene
 
 Responds to an independent review of 0.1.0. 0.2.0 is meant as the first public release.
 
