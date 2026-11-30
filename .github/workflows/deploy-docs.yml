@@ -1,0 +1,36 @@
+name: Deploy docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Documentation version, e.g. 0.1"
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install the docs toolchain
+        run: uv sync --group docs --extra api
+
+      - name: Configure git
+        run: |
+          git config user.name "datagems-ci[bot]"
+          git config user.email "datagems-ci[bot]@datagems.eu"
+
+      - name: Fetch the gh-pages branch
+        run: git fetch origin gh-pages:gh-pages || true
+
+      - name: Publish
+        run: |
+          uv run mike deploy --push --update-aliases "${{ github.event.inputs.version }}" latest
+          uv run mike set-default --push latest

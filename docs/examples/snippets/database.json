@@ -1,0 +1,11 @@
+{
+  "@type": [
+    "cr:FileObject",
+    "dg:DatabaseConnection"
+  ],
+  "@id": "database/weather",
+  "name": "weather",
+  "contentUrl": "postgresql://127.0.0.1:55432/weather",
+  "encodingFormat": "text/sql",
+  "sha256": "277d629b36da3393ceba8273a3e3cf61ac28001ee36320c60e1047dc7339ad37"
+}

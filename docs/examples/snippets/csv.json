@@ -1,0 +1,99 @@
+{
+  "@type": "cr:RecordSet",
+  "@id": "recordset/file/stations.csv",
+  "name": "stations",
+  "field": [
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/file/stations.csv/field/station_id",
+      "name": "station_id",
+      "dataType": "sc:Integer",
+      "source": {
+        "fileObject": {
+          "@id": "file/stations.csv"
+        },
+        "extract": {
+          "column": "station_id"
+        }
+      },
+      "sample": [
+        1,
+        18,
+        26
+      ],
+      "statistics": {
+        "@type": "dg:ColumnStatistics",
+        "@id": "recordset/file/stations.csv/field/station_id/statistics",
+        "rowCount": 40,
+        "mean": 20.5,
+        "median": 20.5,
+        "standardDeviation": 11.69045194450012,
+        "min": 1.0,
+        "max": 40.0,
+        "missingCount": 0,
+        "missingPercentage": 0.0,
+        "histogram": "[{\"binRange\": [0.961, 4.9], \"count\": 4}, {\"binRange\": [4.9, 8.8], \"count\": 4}, {\"binRange\": [8.8, 12.7], \"count\": 4}, {\"binRange\": [12.7, 16.6], \"count\": 4}, {\"binRange\": [16.6, 20.5], \"count\": 4}, {\"binRange\": [20.5, 24.4], \"count\": 4}, {\"binRange\": [24.4, 28.3], \"count\": 4}, {\"binRange\": [28.3, 32.2], \"count\": 4}, {\"binRange\": [32.2, 36.1], \"count\": 4}, {\"binRange\": [36.1, 40.0], \"count\": 4}]",
+        "uniqueCount": 40,
+        "variance": 136.66666666666666,
+        "range": 39.0,
+        "percentile05": 2.95,
+        "percentile95": 38.05,
+        "generatedAt": "2026-11-27T00:00:00+00:00"
+      }
+    },
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/file/stations.csv/field/name",
+      "name": "name",
+      "dataType": "sc:Text",
+      "source": {
+        "fileObject": {
+          "@id": "file/stations.csv"
+        },
+        "extract": {
+          "column": "name"
+        }
+      },
+      "sample": [
+        "Station 1",
+        "Station 20",
+        "Station 31"
+      ],
+      "statistics": {
+        "@type": "dg:ColumnStatistics",
+        "@id": "recordset/file/stations.csv/field/name/statistics",
+        "rowCount": 40,
+        "missingCount": 0,
+        "missingPercentage": 0.0,
+        "uniqueCount": 40
+      }
+    }
+  ],
+  "examples": {
+    "station_id": [
+      1,
+      2,
+      3
+    ],
+    "name": [
+      "Station 1",
+      "Station 2",
+      "Station 3"
+    ],
+    "elevation_m": [
+      157.5,
+      195.0,
+      232.5
+    ],
+    "opened": [
+      "2019-02-01",
+      "2019-03-01",
+      "2019-04-01"
+    ],
+    "active": [
+      true,
+      true,
+      false
+    ]
+  }
+}

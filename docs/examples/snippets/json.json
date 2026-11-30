@@ -1,0 +1,110 @@
+{
+  "@type": [
+    "cr:RecordSet",
+    "dg:JsonRecordSet"
+  ],
+  "@id": "recordset/file/regions.json",
+  "name": "regions",
+  "recordPath": "$.regions[*]",
+  "jsonShape": "wrapped_records",
+  "recordCount": 8,
+  "maxDepth": 2,
+  "field": [
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/file/regions.json/field/code",
+      "name": "code",
+      "dataType": "sc:Text",
+      "source": {
+        "fileObject": {
+          "@id": "file/regions.json"
+        },
+        "extract": {
+          "jsonPath": "$.regions[*].code"
+        }
+      },
+      "isArray": false,
+      "sample": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "statistics": {
+        "@type": "dg:ColumnStatistics",
+        "@id": "recordset/file/regions.json/field/code/statistics",
+        "rowCount": 8,
+        "missingCount": 0,
+        "missingPercentage": 0.0,
+        "uniqueCount": 8,
+        "jsonTypes": "{\"string\": 8}"
+      }
+    },
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/file/regions.json/field/centre.lat",
+      "name": "centre.lat",
+      "dataType": "sc:Float",
+      "source": {
+        "fileObject": {
+          "@id": "file/regions.json"
+        },
+        "extract": {
+          "jsonPath": "$.regions[*].centre.lat"
+        }
+      },
+      "isArray": false,
+      "sample": [
+        37.5,
+        37.6,
+        37.7
+      ],
+      "statistics": {
+        "@type": "dg:ColumnStatistics",
+        "@id": "recordset/file/regions.json/field/centre.lat/statistics",
+        "rowCount": 8,
+        "mean": 37.85,
+        "median": 37.849999999999994,
+        "standardDeviation": 0.24494897427831816,
+        "min": 37.5,
+        "max": 38.2,
+        "missingCount": 0,
+        "missingPercentage": 0.0,
+        "histogram": "[{\"binRange\": [37.4993, 37.57], \"count\": 1}, {\"binRange\": [37.57, 37.64], \"count\": 1}, {\"binRange\": [37.64, 37.71], \"count\": 1}, {\"binRange\": [37.71, 37.78], \"count\": 0}, {\"binRange\": [37.78, 37.85], \"count\": 1}, {\"binRange\": [37.85, 37.92], \"count\": 1}, {\"binRange\": [37.92, 37.99], \"count\": 0}, {\"binRange\": [37.99, 38.06], \"count\": 1}, {\"binRange\": [38.06, 38.13], \"count\": 1}, {\"binRange\": [38.13, 38.2], \"count\": 1}]",
+        "uniqueCount": 8,
+        "variance": 0.06000000000000018,
+        "range": 0.7000000000000028,
+        "percentile05": 37.535000000000004,
+        "percentile95": 38.165,
+        "generatedAt": "2026-11-27T00:00:00+00:00",
+        "jsonTypes": "{\"number\": 8}"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "code": "R0",
+      "name": "Region 0",
+      "centre": {
+        "lat": 37.5,
+        "lon": 22.0
+      }
+    },
+    {
+      "code": "R1",
+      "name": "Region 1",
+      "centre": {
+        "lat": 37.6,
+        "lon": 22.1
+      }
+    },
+    {
+      "code": "R2",
+      "name": "Region 2",
+      "centre": {
+        "lat": 37.7,
+        "lon": 22.2
+      }
+    }
+  ],
+  "schemaConsistencyPercentage": 100.0
+}

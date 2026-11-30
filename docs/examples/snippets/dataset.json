@@ -1,0 +1,27 @@
+{
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "https://datagems.eu/ns/"
+  ],
+  "name": "Example weather stations",
+  "description": "Hourly observations from 40 weather stations, with station metadata and documentation.",
+  "version": "1.2.0",
+  "license": "CC-BY-4.0",
+  "url": "https://example.org/weather",
+  "citeAs": "Example Weather Service (2026). Example weather stations.",
+  "datePublished": "2026-11-01",
+  "keywords": [
+    "weather",
+    "stations"
+  ],
+  "inLanguage": [
+    "en"
+  ],
+  "distribution": [
+    "…"
+  ],
+  "recordSet": [
+    "…"
+  ]
+}

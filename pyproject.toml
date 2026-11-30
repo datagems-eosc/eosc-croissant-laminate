@@ -1,0 +1,88 @@
+[project]
+name = "croissant-laminate"
+version = "0.2.0"
+description = "Profile any dataset folder or PostgreSQL database into Croissant 1.1 metadata with the DataGEMS profile extension"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "DataGEMS contributors" }]
+keywords = ["croissant", "dataset", "metadata", "profiling", "json-ld", "fair", "eosc"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "openpyxl>=3.1",
+    "ijson>=3.3",
+    "pikepdf>=9.0",
+    "chardet>=5.2",
+    "langdetect>=1.0.9",
+    "sqlalchemy>=2.0",
+    "psycopg2-binary>=2.9",
+    "pyyaml>=6.0",
+    "fastdigest>=0.14,<0.15",
+]
+
+[project.optional-dependencies]
+ray = [
+    "ray[client]>=2.50,<3",
+]
+api = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+]
+validate = [
+    "mlcroissant>=1.1",
+]
+
+[project.scripts]
+laminate = "croissant_laminate.cli:main"
+# The same command under the distribution's name: PyPI's "laminate" is an
+# unrelated package whose command could shadow this one.
+croissant-laminate = "croissant_laminate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/datagems-eosc/laminate"
+Vocabulary = "https://datagems.eu/ns/"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+    "rdflib>=7",
+]
+docs = [
+    "mike>=2.2.0",
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.7.7",
+    "mkdocstrings[python]>=1.0.6",
+    "neoteroi-mkdocs>=1.2.0",
+    "pymdown-extensions>=12.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/croissant_laminate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow'"
+markers = [
+    "slow: large inputs, run nightly (pytest -m slow)",
+    "ray: starts a local Ray instance",
+    "postgres: needs LAMINATE_TEST_PG_URI pointing at a disposable PostgreSQL database",
+]

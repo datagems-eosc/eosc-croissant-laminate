@@ -1,0 +1,118 @@
+site_name: laminate
+site_description: Any dataset folder or PostgreSQL database to Croissant 1.1, with the DataGEMS profile extension
+site_url: https://datagems-eosc.github.io/laminate/
+repo_url: https://github.com/datagems-eosc/laminate/
+repo_name: datagems-eosc/laminate
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+nav:
+  - Overview: index.md
+  - Getting started: getting-started.md
+  - Guide:
+      - Command line: cli.md
+      - Databases: databases.md
+      - Scaling with Ray: ray.md
+      - Performance: performance.md
+      - HTTP API: api.md
+      - Python API: python.md
+  - Profile reference:
+      - Profile structure: profile/structure.md
+      - Attributes by file type: profile/file-types.md
+      - Column statistics: profile/statistics.md
+      - The DataGEMS extension: profile/extension.md
+      - Croissant tool compatibility: profile/compatibility.md
+      - Relation to the DataGEMS profiler: profile/dataset-profiler.md
+  - Operations:
+      - Deployment: deployment.md
+      - Data handling and privacy: data-handling.md
+      - Troubleshooting: troubleshooting.md
+  - API reference:
+      - OpenAPI: openapi.md
+  - Development: development.md
+  - FAQ: faq.md
+  - License: license.md
+  - DataGEMS: https://datagems-eosc.github.io/
+
+exclude_docs: |
+  examples/generate.py
+  examples/weather/
+
+theme:
+  name: material
+  favicon: images/favicon.jpg
+  logo: images/datagems-portal-icon.png
+  custom_dir: overrides
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.path
+    - navigation.top
+    - navigation.sections
+    - content.code.copy
+    - content.tabs.link
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+
+extra_css:
+  - stylesheets/custom-footer.css
+  - stylesheets/mkdocsoad.css
+
+plugins:
+  - search
+  - mike:
+      canonical_version: latest
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            heading_level: 3
+            members_order: source
+            docstring_style: sphinx
+  - neoteroi.mkdocsoad:
+      use_pymdownx: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: [docs, .]
+      check_paths: true
+
+extra:
+  version:
+    provider: mike
+    alias: true
+    default: latest
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/datagems-eosc/
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/company/eosc-datagems

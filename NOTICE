@@ -1,0 +1,94 @@
+laminate (croissant-laminate)
+Copyright (c) 2025-2026 DataGEMS contributors
+Licensed under the MIT License; see LICENSE.
+
+DataGEMS and EU funding
+-----------------------
+laminate is developed in the DataGEMS project, which has received funding from
+the European Union's Horizon Europe research and innovation programme under
+grant agreement No 101188416. Views and opinions expressed are those of the
+authors only and do not necessarily reflect those of the European Union or the
+European Commission. Neither the European Union nor the granting authority can
+be held responsible for them.
+
+No warranty, no service
+-----------------------
+laminate is provided "as is", without warranty of any kind (see LICENSE). It is
+software you install and run yourself, on your own or allocated resources.
+Neither the DataGEMS project nor its partners operate it as a service for you:
+there is no service level, no availability commitment and no helpdesk. Support
+is best effort, through the project's GitHub issues, and may end when the
+project ends.
+
+laminate makes no calls to DataGEMS or any other external service while it
+runs, except to the databases you point it at. Profiles can contain values
+copied from your data (example rows and sample values). You are responsible for
+the data you profile and for any profile you publish; see the "Data handling
+and privacy" page of the documentation.
+
+Parts that come from DataGEMS
+-----------------------------
+- Profiling code: laminate's statistics and file handlers are derived from the
+  DataGEMS dataset profiler (https://github.com/datagems-eosc/dg-dataset-profiler),
+  used under the MIT License:
+
+      Copyright (c) 2025 DataGEMS
+
+      Permission is hereby granted, free of charge, to any person obtaining a
+      copy of this software and associated documentation files (the
+      "Software"), to deal in the Software without restriction, including
+      without limitation the rights to use, copy, modify, merge, publish,
+      distribute, sublicense, and/or sell copies of the Software, and to
+      permit persons to whom the Software is furnished to do so, subject to
+      the following conditions:
+
+      The above copyright notice and this permission notice shall be included
+      in all copies or substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+      OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+      MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+      IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+      CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+      TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+      SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+- DataGEMS vocabulary: profiles use terms of the DataGEMS Croissant extension
+  (https://datagems.eu/ns/). laminate embeds the term names in its JSON-LD
+  context; the vocabulary itself is published separately, under its own terms.
+
+laminate does not depend on any DataGEMS package or service at run time. The
+LLM-based features of the DataGEMS platform are not part of laminate.
+
+Third-party software
+--------------------
+laminate depends on third-party open-source packages, each under its own
+licence; the MIT License of laminate does not apply to them. The main ones:
+
+  pandas                       BSD-3-Clause
+  numpy                        BSD-3-Clause (bundled parts: 0BSD, MIT, Zlib, CC0-1.0)
+  openpyxl                     MIT
+  ijson                        BSD-3-Clause AND ISC
+  pikepdf                      MPL-2.0
+  SQLAlchemy                   MIT
+  psycopg2-binary              LGPL-3.0-or-later (with an OpenSSL exception)
+  fastdigest                   MIT
+  langdetect                   Apache-2.0
+  chardet                      0BSD
+  PyYAML                       MIT
+  Optional (api, ray, validate extras):
+  FastAPI                      MIT
+  Uvicorn                      BSD-3-Clause
+  python-multipart             Apache-2.0
+  Ray                          Apache-2.0
+  mlcroissant                  Apache-2.0
+
+The complete list, with versions, the native libraries bundled in their wheels
+and the full licence texts, is in THIRD_PARTY_LICENSES.md. Weak-copyleft
+components (LGPL, MPL-2.0) are used unmodified, as separate libraries; their
+source is available from the links in that file. The Docker image also contains
+the Debian base system and CPython from the python:3.12-slim image, whose
+licences are under /usr/share/doc/ in the image.
+
+"Croissant" is the metadata format of MLCommons (https://mlcommons.org/croissant/).
+laminate is not affiliated with or endorsed by MLCommons.

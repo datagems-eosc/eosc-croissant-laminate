@@ -1,0 +1,50 @@
+{
+  "folder": "/tmp/claude-1000/-home-mikexydas-Code-datagems/9b6eebc8-a5a4-4745-b79e-df7d06615686/scratchpad/perf/small",
+  "size_mb": 0.1,
+  "cpu_count": 16,
+  "whole": {
+    "serial": {
+      "seconds": 7.61,
+      "rss_mb": 123,
+      "profile_kb": 7964,
+      "files_listed": 3000,
+      "files_profiled": 3000,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 19.67,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ray:4": {
+      "seconds": 5.27,
+      "rss_mb": 231,
+      "profile_kb": 7964,
+      "files_listed": 3000,
+      "files_profiled": 3000,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      }
+    },
+    "ray:8": {
+      "seconds": 4.4,
+      "rss_mb": 231,
+      "profile_kb": 7964,
+      "files_listed": 3000,
+      "files_profiled": 3000,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      }
+    }
+  },
+  "datasets": {}
+}

@@ -1,0 +1,9 @@
+{
+  "@type": "cr:FileObject",
+  "@id": "file/docs/map.png",
+  "name": "map.png",
+  "contentUrl": "docs/map.png",
+  "contentSize": "72 B",
+  "encodingFormat": "image/png",
+  "sha256": "8c6806d8d6093084661ba908761d0bc076628c282907d140abe683606d5c0fdd"
+}

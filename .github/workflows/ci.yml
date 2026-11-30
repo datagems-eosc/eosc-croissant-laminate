@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *"   # nightly: slow tests and an image scan of the latest code
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff@0.8.4 check --select F,E9,B --ignore B008 src tests bench
+
+  licences:
+    # THIRD_PARTY_LICENSES.md must match the lock file, and every licence must be allowed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra api --extra validate --extra ray --group dev
+      - run: uv run python scripts/third_party_licenses.py --check
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: pw
+          POSTGRES_DB: weather
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LAMINATE_TEST_PG_URI: postgresql://reader@127.0.0.1:55432/weather
+      PGPASSWORD: readerpw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Load the database fixture
+        run: PGPASSWORD=pw psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 55432 -U postgres -d weather -f tests/postgres_fixture.sql
+      - run: uv sync --group dev --extra api --extra validate --extra ray
+      - name: Tests (PostgreSQL, Ray, API, vocabulary)
+        run: uv run pytest -q
+
+  test-without-ray:
+    # The default install has no Ray; everything but the Ray tests must work.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --group dev --extra api --extra validate
+      - run: uv run pytest -q -m "not ray and not slow"
+
+  slow:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --group dev --extra validate
+      - name: Wide-file memory tests
+        run: uv run pytest -q -m slow
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --group docs --extra api
+      - run: uv run mkdocs build --strict
+
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      matrix:
+        variant:
+          - {tag: full, extras: "--extra api --extra validate --extra ray"}
+          - {tag: slim, extras: "--extra api --extra validate"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: laminate:${{ matrix.variant.tag }}
+          build-args: EXTRAS=${{ matrix.variant.extras }}
+      - name: Image size
+        run: docker image inspect laminate:${{ matrix.variant.tag }} --format '{{.Size}}' | awk '{printf "laminate:${{ matrix.variant.tag }} %.0f MB\n", $1/1e6}' >> "$GITHUB_STEP_SUMMARY"
+      - name: Smoke test
+        run: docker run --rm laminate:${{ matrix.variant.tag }} --version
+      - name: Scan for vulnerabilities (fail on fixable critical)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: laminate:${{ matrix.variant.tag }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

@@ -1,0 +1,9 @@
+{
+  "@type": "cr:FileSet",
+  "@id": "fileset/observations",
+  "name": "observations",
+  "contentUrl": "observations",
+  "contentSize": "21206 B",
+  "encodingFormat": "application/jsonlines",
+  "includes": "observations/*"
+}

@@ -1,0 +1,62 @@
+{
+  "@type": "cr:RecordSet",
+  "@id": "recordset/file/maintenance.xlsx/sheet/Visits",
+  "name": "Visits",
+  "field": [
+    {
+      "@type": "cr:Field",
+      "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/station_id",
+      "name": "station_id",
+      "dataType": "sc:Integer",
+      "source": {
+        "fileObject": {
+          "@id": "file/maintenance.xlsx"
+        },
+        "extract": {
+          "column": "station_id"
+        }
+      },
+      "sample": [
+        3,
+        7,
+        7
+      ],
+      "statistics": {
+        "@type": "dg:ColumnStatistics",
+        "@id": "recordset/file/maintenance.xlsx/sheet/Visits/field/station_id/statistics",
+        "rowCount": 4,
+        "mean": 7.25,
+        "median": 7.0,
+        "standardDeviation": 3.685557397915997,
+        "min": 3.0,
+        "max": 12.0,
+        "missingCount": 0,
+        "missingPercentage": 0.0,
+        "histogram": "[{\"binRange\": [2.991, 3.9], \"count\": 1}, {\"binRange\": [3.9, 4.8], \"count\": 0}, {\"binRange\": [4.8, 5.7], \"count\": 0}, {\"binRange\": [5.7, 6.6], \"count\": 0}, {\"binRange\": [6.6, 7.5], \"count\": 2}, {\"binRange\": [7.5, 8.4], \"count\": 0}, {\"binRange\": [8.4, 9.3], \"count\": 0}, {\"binRange\": [9.3, 10.2], \"count\": 0}, {\"binRange\": [10.2, 11.1], \"count\": 0}, {\"binRange\": [11.1, 12.0], \"count\": 1}]",
+        "uniqueCount": 3,
+        "variance": 13.583333333333334,
+        "range": 9.0,
+        "percentile05": 3.6,
+        "percentile95": 11.249999999999998,
+        "generatedAt": "2026-11-27T00:00:00+00:00"
+      }
+    }
+  ],
+  "examples": {
+    "station_id": [
+      3,
+      7,
+      7
+    ],
+    "date": [
+      "2026-03-02",
+      "2026-04-11",
+      "2026-09-30"
+    ],
+    "cost_eur": [
+      120.0,
+      85.5,
+      240.0
+    ]
+  }
+}

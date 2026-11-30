@@ -1,0 +1,68 @@
+{
+ "regions": [
+  {
+   "code": "R0",
+   "name": "Region 0",
+   "centre": {
+    "lat": 37.5,
+    "lon": 22.0
+   }
+  },
+  {
+   "code": "R1",
+   "name": "Region 1",
+   "centre": {
+    "lat": 37.6,
+    "lon": 22.1
+   }
+  },
+  {
+   "code": "R2",
+   "name": "Region 2",
+   "centre": {
+    "lat": 37.7,
+    "lon": 22.2
+   }
+  },
+  {
+   "code": "R3",
+   "name": "Region 3",
+   "centre": {
+    "lat": 37.8,
+    "lon": 22.3
+   }
+  },
+  {
+   "code": "R4",
+   "name": "Region 4",
+   "centre": {
+    "lat": 37.9,
+    "lon": 22.4
+   }
+  },
+  {
+   "code": "R5",
+   "name": "Region 5",
+   "centre": {
+    "lat": 38.0,
+    "lon": 22.5
+   }
+  },
+  {
+   "code": "R6",
+   "name": "Region 6",
+   "centre": {
+    "lat": 38.1,
+    "lon": 22.6
+   }
+  },
+  {
+   "code": "R7",
+   "name": "Region 7",
+   "centre": {
+    "lat": 38.2,
+    "lon": 22.7
+   }
+  }
+ ]
+}

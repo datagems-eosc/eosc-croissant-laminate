@@ -1,0 +1,55 @@
+# A small laminate deployment: a Ray head, Ray workers and the HTTP API.
+#
+#   docker compose -f docker/compose.yaml up --build --scale ray-worker=2
+#
+# The API listens on 127.0.0.1:8000 only; it has no authentication.
+# Uploaded datasets and results live on the shared "jobs" volume, which every
+# Ray node mounts at the same path, so workers can read what the API received.
+# Folders under ./data (or $LAMINATE_DATA_DIR) can be profiled in place with
+# the "path" form field.
+
+x-laminate: &laminate
+  build:
+    context: ..
+  image: laminate:local
+  shm_size: 2gb
+  volumes:
+    - jobs:/data/jobs
+    - ${LAMINATE_DATA_DIR:-./data}:/data/shared:ro
+  environment:
+    RAY_ENABLE_UV_RUN_RUNTIME_ENV: "0"
+    RAY_USAGE_STATS_ENABLED: "0"
+
+services:
+  ray-head:
+    <<: *laminate
+    entrypoint: ["ray"]
+    command: ["start", "--head", "--port=6379", "--ray-client-server-port=10001",
+              "--include-dashboard=false", "--disable-usage-stats",
+              "--num-cpus=${LAMINATE_HEAD_CPUS:-1}", "--block"]
+
+  ray-worker:
+    <<: *laminate
+    entrypoint: ["ray"]
+    command: ["start", "--address=ray-head:6379", "--disable-usage-stats", "--block"]
+    depends_on: [ray-head]
+
+  api:
+    <<: *laminate
+    command: ["serve", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${LAMINATE_API_PORT:-8000}:8000"
+    environment:
+      RAY_ENABLE_UV_RUN_RUNTIME_ENV: "0"
+      RAY_USAGE_STATS_ENABLED: "0"
+      LAMINATE_RAY_ADDRESS: ray://ray-head:10001
+      LAMINATE_SCRATCH_DIR: /data/jobs
+      TMPDIR: /data/jobs/tmp
+      LAMINATE_DATA_ROOT: /data/shared
+      # Values copied from the data are off unless enabled here (on/off).
+      LAMINATE_EXAMPLES: ${LAMINATE_EXAMPLES:-off}
+      LAMINATE_SAMPLES: ${LAMINATE_SAMPLES:-off}
+    depends_on: [ray-head]
+
+volumes:
+  jobs:

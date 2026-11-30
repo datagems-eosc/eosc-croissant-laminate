@@ -1,0 +1,1173 @@
+{
+  "folder": "../dataset-uploads-ARC/datasets",
+  "size_mb": 1681.9,
+  "cpu_count": 16,
+  "whole": {
+    "serial": {
+      "seconds": 203.88,
+      "rss_mb": 979,
+      "profile_kb": 34888,
+      "files_listed": 442,
+      "files_profiled": 430,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 7,
+        "info": 10
+      },
+      "validate_seconds": 21.65,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ray:4": {
+      "seconds": 75.39,
+      "rss_mb": 393,
+      "profile_kb": 34888,
+      "files_listed": 442,
+      "files_profiled": 430,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 7,
+        "info": 10
+      }
+    },
+    "ray:8": {
+      "seconds": 63.15,
+      "rss_mb": 393,
+      "profile_kb": 34888,
+      "files_listed": 442,
+      "files_profiled": 430,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 7,
+        "info": 10
+      }
+    }
+  },
+  "datasets": {
+    "10kgnad-german-news-articles": {
+      "size_mb": 54.3,
+      "seconds": 1.09,
+      "rss_mb": 117,
+      "profile_kb": 201,
+      "files_listed": 6,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 3,
+        "info": 3
+      },
+      "validate_seconds": 0.18,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "alpin-austrian-sentiment-dictionary": {
+      "size_mb": 0.7,
+      "seconds": 0.12,
+      "rss_mb": 84,
+      "profile_kb": 40,
+      "files_listed": 7,
+      "files_profiled": 7,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.17,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "aqua-rat": {
+      "size_mb": 47.6,
+      "seconds": 2.15,
+      "rss_mb": 99,
+      "profile_kb": 44,
+      "files_listed": 6,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.19,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "armenian-online-job-postings": {
+      "size_mb": 96.0,
+      "seconds": 1.85,
+      "rss_mb": 258,
+      "profile_kb": 252,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.16,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "asti-rome-weather-stations": {
+      "size_mb": 29.2,
+      "seconds": 1.37,
+      "rss_mb": 174,
+      "profile_kb": 506,
+      "files_listed": 23,
+      "files_profiled": 22,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.75,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "chopin-mt-helmos-tethered-balloon": {
+      "size_mb": 14.2,
+      "seconds": 1.18,
+      "rss_mb": 155,
+      "profile_kb": 493,
+      "files_listed": 7,
+      "files_profiled": 7,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 1.58,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "coursera-courses-2024": {
+      "size_mb": 12.0,
+      "seconds": 0.43,
+      "rss_mb": 108,
+      "profile_kb": 85,
+      "files_listed": 5,
+      "files_profiled": 5,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.16,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "dwd-potsdam-daily-climate": {
+      "size_mb": 7.0,
+      "seconds": 1.28,
+      "rss_mb": 255,
+      "profile_kb": 30,
+      "files_listed": 20,
+      "files_profiled": 20,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.2,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "esco-green-concept-scheme": {
+      "size_mb": 0.1,
+      "seconds": 0.04,
+      "rss_mb": 75,
+      "profile_kb": 40,
+      "files_listed": 5,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "esco-task-content-occupations": {
+      "size_mb": 122.8,
+      "seconds": 6.4,
+      "rss_mb": 228,
+      "profile_kb": 374,
+      "files_listed": 9,
+      "files_profiled": 9,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.68,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "european-parliament-speeches-2002-2022": {
+      "size_mb": 262.1,
+      "seconds": 6.8,
+      "rss_mb": 123,
+      "profile_kb": 30,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.15,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-adult-education-survey": {
+      "size_mb": 0.5,
+      "seconds": 0.08,
+      "rss_mb": 85,
+      "profile_kb": 31,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.22,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-adult-learning-participation": {
+      "size_mb": 3.6,
+      "seconds": 0.31,
+      "rss_mb": 147,
+      "profile_kb": 30,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-climate-related-economic-losses": {
+      "size_mb": 0.4,
+      "seconds": 0.07,
+      "rss_mb": 82,
+      "profile_kb": 31,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-digital-skills": {
+      "size_mb": 51.8,
+      "seconds": 2.8,
+      "rss_mb": 202,
+      "profile_kb": 31,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-early-leavers-education-training": {
+      "size_mb": 0.8,
+      "seconds": 0.1,
+      "rss_mb": 93,
+      "profile_kb": 31,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.19,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-heating-cooling-degree-days": {
+      "size_mb": 0.2,
+      "seconds": 0.05,
+      "rss_mb": 78,
+      "profile_kb": 29,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-low-achievers-pisa": {
+      "size_mb": 0.1,
+      "seconds": 0.04,
+      "rss_mb": 76,
+      "profile_kb": 32,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.16,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "eurostat-stem-graduates": {
+      "size_mb": 0.4,
+      "seconds": 0.08,
+      "rss_mb": 85,
+      "profile_kb": 31,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.2,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ghcn-daily-athens-hellinikon": {
+      "size_mb": 3.1,
+      "seconds": 0.26,
+      "rss_mb": 122,
+      "profile_kb": 37,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.16,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "greece-weather-telemetry-5min": {
+      "size_mb": 0.5,
+      "seconds": 0.49,
+      "rss_mb": 171,
+      "profile_kb": 20,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.17,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "gsm8k-grade-school-math": {
+      "size_mb": 4.9,
+      "seconds": 0.18,
+      "rss_mb": 81,
+      "profile_kb": 37,
+      "files_listed": 5,
+      "files_profiled": 5,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.18,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "hadcet-daily-central-england-temperature": {
+      "size_mb": 3.8,
+      "seconds": 1.05,
+      "rss_mb": 193,
+      "profile_kb": 20,
+      "files_listed": 5,
+      "files_profiled": 5,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.16,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "hadcrut5-global-summary": {
+      "size_mb": 0.1,
+      "seconds": 0.07,
+      "rss_mb": 77,
+      "profile_kb": 37,
+      "files_listed": 5,
+      "files_profiled": 5,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.18,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "hansard-place-mentions": {
+      "size_mb": 3.6,
+      "seconds": 0.39,
+      "rss_mb": 143,
+      "profile_kb": 84,
+      "files_listed": 7,
+      "files_profiled": 7,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.23,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ibtracs-since-1980": {
+      "size_mb": 145.4,
+      "seconds": 13.05,
+      "rss_mb": 203,
+      "profile_kb": 150,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.49,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "in-demand-job-skills-2026": {
+      "size_mb": 0.0,
+      "seconds": 0.04,
+      "rss_mb": 75,
+      "profile_kb": 37,
+      "files_listed": 6,
+      "files_profiled": 5,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "invalsi-mathematics-italy": {
+      "size_mb": 23.0,
+      "seconds": 2.02,
+      "rss_mb": 149,
+      "profile_kb": 310,
+      "files_listed": 8,
+      "files_profiled": 8,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 5
+      },
+      "validate_seconds": 0.72,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "jrc-digcomp-2-2": {
+      "size_mb": 5.6,
+      "seconds": 0.09,
+      "rss_mb": 88,
+      "profile_kb": 18,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.17,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "jrc-entrecomp": {
+      "size_mb": 1.4,
+      "seconds": 0.07,
+      "rss_mb": 83,
+      "profile_kb": 18,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.11,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "jrc-lifecomp-framework": {
+      "size_mb": 8.4,
+      "seconds": 0.08,
+      "rss_mb": 84,
+      "profile_kb": 18,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.11,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "knmi-de-bilt-daily": {
+      "size_mb": 11.5,
+      "seconds": 1.32,
+      "rss_mb": 283,
+      "profile_kb": 17,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.1,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "leipzig-german-news-2023-100k": {
+      "size_mb": 57.4,
+      "seconds": 7.72,
+      "rss_mb": 708,
+      "profile_kb": 21,
+      "files_listed": 10,
+      "files_profiled": 10,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.1,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "leipzig-greek-news-2020-100k": {
+      "size_mb": 74.4,
+      "seconds": 8.3,
+      "rss_mb": 833,
+      "profile_kb": 20,
+      "files_listed": 9,
+      "files_profiled": 9,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.15,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "leipzig-swedish-news-2022-100k": {
+      "size_mb": 49.7,
+      "seconds": 6.7,
+      "rss_mb": 671,
+      "profile_kb": 21,
+      "files_listed": 10,
+      "files_profiled": 10,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.1,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "leipzig-swiss-german-wikipedia-2021-100k": {
+      "size_mb": 49.7,
+      "seconds": 7.24,
+      "rss_mb": 735,
+      "profile_kb": 21,
+      "files_listed": 9,
+      "files_profiled": 9,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.1,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "leipzig-ukrainian-news-2022-100k": {
+      "size_mb": 59.5,
+      "seconds": 6.74,
+      "rss_mb": 646,
+      "profile_kb": 21,
+      "files_listed": 10,
+      "files_profiled": 10,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.11,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "linkedin-it-skills-trends": {
+      "size_mb": 28.5,
+      "seconds": 1.13,
+      "rss_mb": 227,
+      "profile_kb": 202,
+      "files_listed": 5,
+      "files_profiled": 5,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.22,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "lsj-greek-english-dictionary": {
+      "size_mb": 22.8,
+      "seconds": 4.14,
+      "rss_mb": 318,
+      "profile_kb": 27816,
+      "files_listed": 4,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 1
+      },
+      "validate_seconds": 3.5,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "mathqa": {
+      "size_mb": 29.8,
+      "seconds": 1.28,
+      "rss_mb": 177,
+      "profile_kb": 64,
+      "files_listed": 8,
+      "files_profiled": 8,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.25,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "multi-platform-online-courses": {
+      "size_mb": 9.2,
+      "seconds": 0.4,
+      "rss_mb": 127,
+      "profile_kb": 98,
+      "files_listed": 7,
+      "files_profiled": 7,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.17,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "nasa-gistemp-global-means": {
+      "size_mb": 0.0,
+      "seconds": 0.05,
+      "rss_mb": 75,
+      "profile_kb": 24,
+      "files_listed": 6,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 3,
+        "info": 0
+      },
+      "validate_seconds": 0.13,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "noaa-mauna-loa-co2-monthly": {
+      "size_mb": 0.0,
+      "seconds": 0.05,
+      "rss_mb": 75,
+      "profile_kb": 22,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 1,
+        "info": 0
+      },
+      "validate_seconds": 0.12,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "old-high-german-quedan-corpus": {
+      "size_mb": 0.2,
+      "seconds": 0.06,
+      "rss_mb": 79,
+      "profile_kb": 38,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.17,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "onet-database-31-0": {
+      "size_mb": 56.1,
+      "seconds": 93.68,
+      "rss_mb": 427,
+      "profile_kb": 522,
+      "files_listed": 48,
+      "files_profiled": 48,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 1.27,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "openintro-statistics-4e": {
+      "size_mb": 15.9,
+      "seconds": 0.12,
+      "rss_mb": 104,
+      "profile_kb": 17,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.18,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "openstax-calculus-volume-1": {
+      "size_mb": 41.4,
+      "seconds": 0.1,
+      "rss_mb": 89,
+      "profile_kb": 17,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.11,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "openstax-calculus-volume-3": {
+      "size_mb": 64.7,
+      "seconds": 0.11,
+      "rss_mb": 90,
+      "profile_kb": 17,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.11,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "openstax-introductory-statistics": {
+      "size_mb": 26.6,
+      "seconds": 0.09,
+      "rss_mb": 88,
+      "profile_kb": 17,
+      "files_listed": 3,
+      "files_profiled": 3,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.11,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "oulad-open-university-learning-analytics": {
+      "size_mb": 10.6,
+      "seconds": 0.95,
+      "rss_mb": 140,
+      "profile_kb": 59,
+      "files_listed": 9,
+      "files_profiled": 9,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.19,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "portuguese-se-job-postings-skills": {
+      "size_mb": 0.5,
+      "seconds": 1.9,
+      "rss_mb": 186,
+      "profile_kb": 1249,
+      "files_listed": 11,
+      "files_profiled": 10,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 2.82,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "riksdag-speeches-2023-24": {
+      "size_mb": 47.1,
+      "seconds": 1.35,
+      "rss_mb": 158,
+      "profile_kb": 76,
+      "files_listed": 5,
+      "files_profiled": 5,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 1
+      },
+      "validate_seconds": 0.36,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "rtu-mirea-integral-calculus": {
+      "size_mb": 0.0,
+      "seconds": 0.04,
+      "rss_mb": 75,
+      "profile_kb": 32,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.15,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "sdu-first-semester-mathematics": {
+      "size_mb": 0.2,
+      "seconds": 0.1,
+      "rss_mb": 85,
+      "profile_kb": 124,
+      "files_listed": 7,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.37,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "stack-linear-algebra-trieste": {
+      "size_mb": 0.2,
+      "seconds": 0.07,
+      "rss_mb": 78,
+      "profile_kb": 72,
+      "files_listed": 9,
+      "files_profiled": 9,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.22,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "tatoeba-german-sentences": {
+      "size_mb": 47.9,
+      "seconds": 3.8,
+      "rss_mb": 314,
+      "profile_kb": 25,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.13,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "tatoeba-greek-sentences": {
+      "size_mb": 3.2,
+      "seconds": 0.22,
+      "rss_mb": 104,
+      "profile_kb": 28,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.19,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "uci-dropout-academic-success": {
+      "size_mb": 0.5,
+      "seconds": 0.1,
+      "rss_mb": 86,
+      "profile_kb": 73,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.22,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "uci-student-performance": {
+      "size_mb": 0.2,
+      "seconds": 0.48,
+      "rss_mb": 168,
+      "profile_kb": 88,
+      "files_listed": 6,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.27,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ud-german-gsd": {
+      "size_mb": 21.8,
+      "seconds": 3.12,
+      "rss_mb": 476,
+      "profile_kb": 15,
+      "files_listed": 7,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ud-greek-gdt": {
+      "size_mb": 5.8,
+      "seconds": 1.07,
+      "rss_mb": 220,
+      "profile_kb": 17,
+      "files_listed": 7,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.1,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ud-swedish-talbanken": {
+      "size_mb": 17.3,
+      "seconds": 2.41,
+      "rss_mb": 293,
+      "profile_kb": 17,
+      "files_listed": 8,
+      "files_profiled": 7,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.08,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "ud-ukrainian-iu": {
+      "size_mb": 17.5,
+      "seconds": 2.52,
+      "rss_mb": 398,
+      "profile_kb": 17,
+      "files_listed": 7,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.09,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "udemy-finance-accounting-courses": {
+      "size_mb": 3.1,
+      "seconds": 0.26,
+      "rss_mb": 117,
+      "profile_kb": 50,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.15,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "weather-prediction-dataset-europe": {
+      "size_mb": 5.1,
+      "seconds": 1.09,
+      "rss_mb": 210,
+      "profile_kb": 461,
+      "files_listed": 8,
+      "files_profiled": 6,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.98,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    },
+    "xapi-edu-data": {
+      "size_mb": 0.0,
+      "seconds": 0.04,
+      "rss_mb": 75,
+      "profile_kb": 34,
+      "files_listed": 4,
+      "files_profiled": 4,
+      "problems": {
+        "failed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "info": 0
+      },
+      "validate_seconds": 0.14,
+      "validation_errors": 0,
+      "validation_warnings": 3
+    }
+  }
+}
