@@ -6,7 +6,7 @@
   connection: local
   become: true
   vars:
-    laminate_version: "0.2.0"
+    laminate_version: "0.3.0"
     laminate_api: false
     laminate_data_dir: /mnt/data
     laminate_image: "ghcr.io/datagems-eosc/eosc-croissant-laminate:{{ laminate_version }}"

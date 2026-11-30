@@ -1,6 +1,6 @@
 [project]
 name = "croissant-laminate"
-version = "0.2.0"
+version = "0.3.0"
 description = "Profile any dataset folder or PostgreSQL database into Croissant 1.1 metadata with the DataGEMS profile extension"
 readme = "README.md"
 license = "MIT"

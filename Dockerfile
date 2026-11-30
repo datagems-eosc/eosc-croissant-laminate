@@ -3,8 +3,8 @@
 # All nodes of a Ray cluster must run the same Ray and Python versions, so they
 # share this image.
 #
-#   docker build -t laminate:0.2.0 .                                           # full: API, validation, Ray
-#   docker build -t laminate:0.2.0-slim --build-arg EXTRAS="--extra api --extra validate" .   # no Ray
+#   docker build -t laminate:0.3.0 .                                           # full: API, validation, Ray
+#   docker build -t laminate:0.3.0-slim --build-arg EXTRAS="--extra api --extra validate" .   # no Ray
 
 ARG PYTHON_IMAGE=python:3.12-slim
 

@@ -22,15 +22,16 @@ on any cloud it supports.
 
 ## Deploy
 
-1. On the EU Node, make sure you have **Virtual Machines** resources allocated (a "Small" environment is enough
-   for most datasets).
+1. On the EU Node, reserve a **Virtual Machines** environment for the days you need it (User Space → Virtual
+   Machines → Get Access). "Small" (up to 2 vCPU, 8 GB RAM) is enough for most datasets and is open to every
+   member of an eligible institution; "Medium" (up to 16 vCPU, 64 GB) needs the Investigator access group.
 2. In the **Tools Hub**, open **laminate** and choose **Deploy**.
 3. Choose the inputs:
 
     | Input | Default | |
     |---|---|---|
-    | `num_cpus` | 4 | Parallel workers with `--executor ray` |
-    | `mem_size` | 16 GB | About 4 GB per parallel worker is comfortable for large files; see [Performance](performance.md) |
+    | `num_cpus` | 2 | Parallel workers with `--executor ray`; more than 2 needs a Medium environment |
+    | `mem_size` | 8 GB | More than 8 GB needs a Medium environment. About 4 GB per parallel worker is comfortable for large files; see [Performance](performance.md) |
     | `disk_size` | 50 GB | Root disk: the image (about 1 GB) and scratch space |
     | `storage_size` | 0 GB | Extra disk for datasets at `/mnt/data`; 0 keeps them on the root disk |
     | `laminate_version` | the template's release | Image tag to install |
@@ -67,7 +68,8 @@ curl -F path=my-dataset http://127.0.0.1:8000/jobs      # a folder under /mnt/da
 ## Clean up
 
 Delete the deployment in the Tools Hub when you are done: the VM, its disks and everything on them are removed.
-Copy out the profiles you want to keep first.
+Copy out the profiles you want to keep first. Then release the Virtual Machines environment in the User Space;
+unused days are refunded in credits.
 
 ## Notes
 

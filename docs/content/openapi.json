@@ -3,7 +3,7 @@
   "info": {
     "title": "laminate",
     "description": "Dataset folders and PostgreSQL databases to Croissant 1.1 with the DataGEMS extension.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "paths": {
     "/health": {

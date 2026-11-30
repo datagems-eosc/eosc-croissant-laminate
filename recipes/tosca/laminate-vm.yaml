@@ -4,7 +4,7 @@ imports:
   - grycap_custom_types: https://raw.githubusercontent.com/grycap/tosca/main/custom_types.yaml
 
 metadata:
-  template_version: "0.2.0"
+  template_version: "0.3.0"
   template_name: laminate
   display_name: Profile datasets into Croissant 1.1 with laminate
   template_author: DataGEMS (https://github.com/datagems-eosc/eosc-croissant-laminate)
@@ -20,14 +20,14 @@ topology_template:
   inputs:
     num_cpus:
       type: integer
-      description: Number of virtual CPUs for the VM
-      default: 4
+      description: Number of virtual CPUs for the VM (the EU Node's Small environment allows 2)
+      default: 2
       constraints:
         - valid_values: [ 2, 4, 8, 16, 32 ]
     mem_size:
       type: scalar-unit.size
-      description: Memory for the VM (about 4 GB per parallel worker is comfortable for large files)
-      default: 16 GB
+      description: Memory for the VM (Small allows 8 GB; about 4 GB per parallel worker is comfortable for large files)
+      default: 8 GB
       constraints:
         - valid_values: [ 8 GB, 16 GB, 32 GB, 64 GB, 128 GB ]
     disk_size:
@@ -46,7 +46,7 @@ topology_template:
     laminate_version:
       type: string
       description: laminate release to install (an image tag of ghcr.io/datagems-eosc/eosc-croissant-laminate)
-      default: "0.2.0"
+      default: "0.3.0"
       required: yes
     laminate_api:
       type: boolean
@@ -68,7 +68,7 @@ topology_template:
       interfaces:
         Standard:
           configure:
-            implementation: https://raw.githubusercontent.com/datagems-eosc/eosc-croissant-laminate/v0.2.0/recipes/tosca/laminate.yml
+            implementation: https://raw.githubusercontent.com/datagems-eosc/eosc-croissant-laminate/v0.3.0/recipes/tosca/laminate.yml
             inputs:
               laminate_version: { get_input: laminate_version }
               laminate_api: { get_input: laminate_api }

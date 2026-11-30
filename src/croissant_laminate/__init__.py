@@ -5,7 +5,7 @@ The output is Croissant 1.1 JSON-LD layered with the DataGEMS profile extension
 relational database distributions.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from croissant_laminate.bake import bake  # noqa: E402
 from croissant_laminate.metadata import DatasetMetadata  # noqa: E402

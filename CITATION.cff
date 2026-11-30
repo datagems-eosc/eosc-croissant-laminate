@@ -22,7 +22,8 @@ contact:
 repository-code: "https://github.com/datagems-eosc/eosc-croissant-laminate"
 url: "https://datagems-eosc.github.io/eosc-croissant-laminate/"
 license: MIT
-version: 0.2.0
+version: 0.3.0
+date-released: 2026-11-30
 keywords:
   - croissant
   - dataset metadata

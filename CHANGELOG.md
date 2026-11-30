@@ -3,6 +3,22 @@
 All notable changes. Versions follow [semantic versioning](https://semver.org/). Changes to what a profile
 contains are listed under **Output changes**, with before and after, because other tools read profiles.
 
+## 0.3.0 (30/11/2026): first release with published images
+
+The first release meant for use: public, scanned container images, release files, a Zenodo DOI, and the EOSC
+recipe. No output changes: profiles are the same as with 0.2.0.
+
+### Other changes
+
+- Container images are public on `ghcr.io/datagems-eosc/eosc-croissant-laminate` (`0.3.0`, `latest`, `0.3.0-slim`,
+  `slim`). Each was scanned with Trivy before it was pushed (no fixable critical vulnerabilities), and its SPDX SBOM
+  is attached to the GitHub release.
+- The GitHub release carries the wheel, the sdist, both SBOMs and the TOSCA recipe.
+- EOSC recipe: the defaults are now 2 vCPU and 8 GB RAM, which fit the EU Node's "Small" VM environment; the "EOSC EU
+  Node" page explains how to reserve resources, deploy and clean up.
+- Release workflow: no longer fails on the image build-record artifacts, and adds its files to a release that was
+  already created in the GitHub UI instead of failing.
+
 ## 0.2.0 (30/11/2026): correctness, privacy and hygiene
 
 Responds to an independent review of 0.1.0. 0.2.0 is meant as the first public release.
