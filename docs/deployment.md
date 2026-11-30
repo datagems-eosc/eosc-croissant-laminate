@@ -5,19 +5,23 @@ for you, and no instance reports back to anyone.
 
 ## Container image
 
-Two variants, built from the same Dockerfile:
+Two variants, built from the same Dockerfile and published on GitHub's container registry with every release
+(scanned with Trivy, with an SPDX SBOM attached to the release):
 
 | Image | Size | Contains | For |
 |---|---|---|---|
-| `laminate:<version>` | ~0.8 GB | the CLI, the HTTP API, mlcroissant validation, Ray | Ray clusters (head, workers and client share it, so their Ray and Python versions match) |
-| `laminate:<version>-slim` | ~0.55 GB | the same without Ray | everything else: the CLI and the API with the serial executor |
+| `ghcr.io/datagems-eosc/eosc-croissant-laminate:<version>` (also `:latest`) | ~0.8 GB | the CLI, the HTTP API, mlcroissant validation, Ray | Ray clusters (head, workers and client share it, so their Ray and Python versions match) |
+| `ghcr.io/datagems-eosc/eosc-croissant-laminate:<version>-slim` (also `:slim`) | ~0.55 GB | the same without Ray | everything else: the CLI and the API with the serial executor |
 
 ```bash
+docker pull ghcr.io/datagems-eosc/eosc-croissant-laminate:slim
+
+# or build them yourself
 docker build -t laminate:local .
 docker build -t laminate:local-slim --build-arg EXTRAS="--extra api --extra validate" .
 
 # Profile a folder (mounted read-only) and write the profile to standard output
-docker run --rm -v "$PWD/my-dataset:/data/shared:ro" laminate:local-slim \
+docker run --rm -v "$PWD/my-dataset:/data/shared:ro" ghcr.io/datagems-eosc/eosc-croissant-laminate:slim \
   bake /data/shared > croissant.jsonld
 ```
 
@@ -33,7 +37,7 @@ docker run --rm -v "$PWD/my-dataset:/data/shared:ro" laminate:local-slim \
 
 ## Ray cluster with the API (Docker Compose)
 
-[`docker/compose.yaml`](https://github.com/datagems-eosc/laminate/blob/main/docker/compose.yaml) runs a Ray
+[`docker/compose.yaml`](https://github.com/datagems-eosc/eosc-croissant-laminate/blob/main/docker/compose.yaml) runs a Ray
 head, any number of Ray workers, and the HTTP API connected to the cluster:
 
 ```bash
@@ -68,6 +72,11 @@ LAMINATE_DATA_DIR=/path/to/datasets \
 The API's other settings are listed in [HTTP API](api.md#configuration); add them to the `api` service's
 `environment`. The Ray dashboard is off, Ray's usage reporting is disabled on every node, and no Ray port is
 published on the host.
+
+## On the EOSC EU Node
+
+A TOSCA recipe deploys laminate on a VM from the Tools Hub (or with the EGI Infrastructure Manager): see
+[EOSC EU Node](eosc.md).
 
 ## On Kubernetes or a cloud VM
 

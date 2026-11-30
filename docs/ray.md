@@ -12,7 +12,7 @@ file**, which is always one task, and for small folders Ray's start-up time outw
 in [Performance](performance.md). The output does not depend on the executor: serial and Ray give the same profile.
 
 ```bash
-pip install "croissant-laminate[ray] @ git+https://github.com/datagems-eosc/laminate"
+pip install "croissant-laminate[ray] @ git+https://github.com/datagems-eosc/eosc-croissant-laminate"
 ```
 
 !!! warning "Ray listens on the network"
@@ -49,7 +49,7 @@ reported as `not profiled`.
 
 ## With Docker Compose
 
-[`docker/compose.yaml`](https://github.com/datagems-eosc/laminate/blob/main/docker/compose.yaml) starts a Ray
+[`docker/compose.yaml`](https://github.com/datagems-eosc/eosc-croissant-laminate/blob/main/docker/compose.yaml) starts a Ray
 head, any number of workers and the HTTP API, sharing a `jobs` volume and a read-only data folder. Ray's usage
 reporting is disabled on every node:
 

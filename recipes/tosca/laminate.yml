@@ -1,0 +1,81 @@
+---
+# Configures the VM of laminate-vm.yaml (run by the Infrastructure Manager after Docker is installed by the
+# grycap.docker role). Installs a `laminate` command that runs the released image, and optionally the HTTP API
+# on 127.0.0.1:8000. Opens no port; the image makes no network calls at run time.
+- hosts: localhost
+  connection: local
+  become: true
+  vars:
+    laminate_version: "0.2.0"
+    laminate_api: false
+    laminate_data_dir: /mnt/data
+    laminate_image: "ghcr.io/datagems-eosc/eosc-croissant-laminate:{{ laminate_version }}"
+    # Ray keeps its object store in /dev/shm: give it 30% of the memory.
+    laminate_shm_mb: "{{ (ansible_memtotal_mb * 0.3) | int }}"
+  roles:
+    - role: grycap.docker
+  tasks:
+    - name: Data folder
+      file:
+        path: "{{ laminate_data_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Let the login user run containers
+      user:
+        name: "{{ ansible_user }}"
+        groups: docker
+        append: true
+      when: ansible_user is defined and ansible_user != "root"
+
+    - name: Data folder belongs to the login user
+      file:
+        path: "{{ laminate_data_dir }}"
+        owner: "{{ ansible_user }}"
+      when: ansible_user is defined and ansible_user != "root"
+
+    - name: Pull the laminate image
+      community.docker.docker_image:
+        name: "{{ laminate_image }}"
+        source: pull
+
+    - name: The laminate command
+      copy:
+        dest: /usr/local/bin/laminate
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # laminate {{ laminate_version }} in its container, as the calling user. Your home folder,
+          # {{ laminate_data_dir }} and the current folder are mounted at the same paths, so paths under them work,
+          # and ~/.pgpass, PGPASSWORD and PGPASSFILE reach laminate. Host networking lets laminate reach the
+          # databases you point it at; nothing else is contacted.
+          run() {
+            exec docker run --rm -i --network host --shm-size {{ laminate_shm_mb }}m \
+              --user "$(id -u):$(id -g)" -e HOME="$HOME" -e PGPASSWORD -e PGPASSFILE \
+              -e TMPDIR=/tmp -e LAMINATE_SCRATCH_DIR=/tmp/laminate-jobs \
+              -v "$HOME:$HOME" -v {{ laminate_data_dir }}:{{ laminate_data_dir }} -w "$PWD" "$@"
+          }
+          case "$PWD/" in
+            "$HOME"/*|{{ laminate_data_dir }}/*) run {{ laminate_image }} "$@" ;;
+            *) run -v "$PWD:$PWD" {{ laminate_image }} "$@" ;;
+          esac
+
+    - name: The HTTP API on 127.0.0.1:8000
+      community.docker.docker_container:
+        name: laminate-api
+        image: "{{ laminate_image }}"
+        command: ["serve", "--host", "0.0.0.0", "--port", "8000"]
+        published_ports: ["127.0.0.1:8000:8000"]
+        env:
+          LAMINATE_DATA_ROOT: /data/shared
+        volumes:
+          - "{{ laminate_data_dir }}:/data/shared:ro"
+        restart_policy: unless-stopped
+        state: started
+      when: laminate_api | bool
+
+    - name: No API unless asked for
+      community.docker.docker_container:
+        name: laminate-api
+        state: absent
+      when: not (laminate_api | bool)

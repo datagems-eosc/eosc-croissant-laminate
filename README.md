@@ -24,14 +24,14 @@ data layers:  dg:  (DataGEMS profile extension)
               schema.org Dataset
 ```
 
-**Documentation:** https://datagems-eosc.github.io/laminate/ (source in [`docs/`](docs/); build it locally
+**Documentation:** https://datagems-eosc.github.io/eosc-croissant-laminate/ (source in [`docs/`](docs/); build it locally
 with `uv sync --group docs --extra api && uv run mkdocs serve`). The
 [attribute reference](docs/profile/file-types.md) lists everything a profile holds, per file type.
 
 ## Install
 
 ```bash
-pip install "croissant-laminate[validate] @ git+https://github.com/datagems-eosc/laminate"
+pip install "croissant-laminate[validate] @ git+https://github.com/datagems-eosc/eosc-croissant-laminate"
 # extras: validate (mlcroissant checks), ray (Ray executor), api (HTTP API)
 ```
 
@@ -135,7 +135,7 @@ or treat the profile like the data.
 ## HTTP API (optional)
 
 ```bash
-pip install "croissant-laminate[api,validate] @ git+https://github.com/datagems-eosc/laminate"
+pip install "croissant-laminate[api,validate] @ git+https://github.com/datagems-eosc/eosc-croissant-laminate"
 laminate serve                       # 127.0.0.1:8000; no authentication
 ```
 
@@ -180,6 +180,7 @@ The full image (~0.8 GB) serves every role: the CLI, the API, and the Ray head a
 (~0.55 GB) has no Ray.
 
 ```bash
+docker pull ghcr.io/datagems-eosc/eosc-croissant-laminate:slim   # released images: :<version>, :<version>-slim
 docker build -t laminate:local .
 docker build -t laminate:local-slim --build-arg EXTRAS="--extra api --extra validate" .
 docker run --rm -v "$PWD/data:/data/shared:ro" laminate:local-slim bake /data/shared
@@ -187,6 +188,12 @@ docker run --rm -v "$PWD/data:/data/shared:ro" laminate:local-slim bake /data/sh
 # Ray head + 2 workers + API on 127.0.0.1:8000 (shared "jobs" volume on every node)
 docker compose -f docker/compose.yaml up --build --scale ray-worker=2
 ```
+
+## EOSC EU Node
+
+[`recipes/tosca/laminate-vm.yaml`](recipes/tosca/laminate-vm.yaml) is the EOSC recipe: a TOSCA template for the EU
+Node Tools Hub (or the EGI Infrastructure Manager) that deploys laminate on a VM of your own, with only SSH open.
+See [EOSC EU Node](https://datagems-eosc.github.io/eosc-croissant-laminate/latest/eosc/).
 
 ## Python
 
@@ -222,6 +229,12 @@ uv sync --group docs --extra api && uv run mkdocs build
 laminate's profiling code comes from the [DataGEMS dataset profiler](https://github.com/datagems-eosc/dg-dataset-profiler).
 The LLM-based enrichments of the DataGEMS platform (semantic types, summaries, keywords, data-quality
 detection) are not part of laminate.
+
+## Citation and support
+
+Cite laminate with [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository"); each release is archived on
+Zenodo with a DOI. Support is best effort through GitHub issues; see [`SUPPORT.md`](SUPPORT.md) and
+[`SECURITY.md`](SECURITY.md).
 
 ## License, notices and funding
 

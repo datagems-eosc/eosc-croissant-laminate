@@ -5,7 +5,7 @@
 laminate needs Python 3.10 to 3.13.
 
 ```bash
-pip install "croissant-laminate[validate] @ git+https://github.com/datagems-eosc/laminate"
+pip install "croissant-laminate[validate] @ git+https://github.com/datagems-eosc/eosc-croissant-laminate"
 ```
 
 | Extra | Adds |

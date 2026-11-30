@@ -3,7 +3,7 @@
 ## Set up
 
 ```bash
-git clone https://github.com/datagems-eosc/laminate && cd laminate
+git clone https://github.com/datagems-eosc/eosc-croissant-laminate && cd eosc-croissant-laminate
 uv sync --group dev --extra api --extra validate --extra ray
 uv run laminate --version
 ```
@@ -119,6 +119,16 @@ allowed list: permissive licences, the weak-copyleft LGPL and MPL-2.0, and GPL w
 package whose metadata declares no licence needs an entry in `OVERRIDES`, checked against its upstream repository;
 a new bundled library needs one in `BUNDLED`. Renovate's lock updates will fail the check until the file is
 regenerated: that is intended, so every new dependency is looked at.
+
+## Releasing
+
+1. Set the version in `pyproject.toml`, `CITATION.cff` (`version`, and `date-released`), `codemeta.json`, and in
+   `recipes/tosca/laminate-vm.yaml` (`template_version`, the `laminate_version` default and the tag in the
+   playbook URL) and `recipes/tosca/laminate.yml`. Turn the CHANGELOG's "unreleased" heading into `## X.Y.Z (date)`.
+2. Merge, then tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The Release workflow checks that every version matches, builds, scans and pushes both images, and publishes the
+   GitHub release; Zenodo then archives it and mints a DOI.
+4. Publish the docs for the version (Deploy docs workflow) and update the Tools Hub entry to the new template.
 
 ## Benchmarks
 

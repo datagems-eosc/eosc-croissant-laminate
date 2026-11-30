@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use laminate, please cite it with the metadata below."
+type: software
+title: "laminate: dataset folders and PostgreSQL databases to Croissant 1.1"
+abstract: >-
+  laminate profiles a folder of data files (CSV, TSV, Excel, JSON, JSON Lines, PDF, text) and PostgreSQL or
+  TimescaleDB databases into Croissant 1.1 metadata with the DataGEMS profile extension
+  (https://datagems.eu/ns/): file and table structure, column types and statistics, and document profiles.
+  It runs locally, uses no LLM and makes no network calls at run time.
+authors:
+  - given-names: Mike
+    family-names: Xydas
+    email: mxydas@athenarc.gr
+    affiliation: "Athena Research Center"
+    orcid: "https://orcid.org/0000-0002-8057-7023"
+  - name: "DataGEMS contributors"
+contact:
+  - given-names: Mike
+    family-names: Xydas
+    email: mxydas@athenarc.gr
+    orcid: "https://orcid.org/0000-0002-8057-7023"
+repository-code: "https://github.com/datagems-eosc/eosc-croissant-laminate"
+url: "https://datagems-eosc.github.io/eosc-croissant-laminate/"
+license: MIT
+version: 0.2.0
+keywords:
+  - croissant
+  - dataset metadata
+  - data profiling
+  - JSON-LD
+  - FAIR
+  - EOSC
+  - DataGEMS

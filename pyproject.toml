@@ -53,7 +53,7 @@ laminate = "croissant_laminate.cli:main"
 croissant-laminate = "croissant_laminate.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/datagems-eosc/laminate"
+Homepage = "https://github.com/datagems-eosc/eosc-croissant-laminate"
 Vocabulary = "https://datagems.eu/ns/"
 
 [dependency-groups]

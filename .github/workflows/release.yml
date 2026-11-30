@@ -1,0 +1,129 @@
+name: Release
+
+# Pushing a tag vX.Y.Z (equal to the version in pyproject.toml) publishes:
+#   - the container images ghcr.io/datagems-eosc/eosc-croissant-laminate:X.Y.Z (full) and :X.Y.Z-slim,
+#     each scanned with Trivy before it is pushed, with an SPDX SBOM;
+#   - a GitHub release with the wheel, the sdist, the SBOMs and the TOSCA recipe, and the CHANGELOG section as notes.
+# Zenodo archives every published GitHub release and mints a DOI (once the repository is enabled on Zenodo).
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/datagems-eosc/eosc-croissant-laminate
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        name: The tag must match pyproject.toml, CITATION.cff and codemeta.json
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for file in pyproject.toml CITATION.cff codemeta.json; do
+            grep -Eq "^(version = \"|version: |  \"version\": \")${tag}\"?,?$" "$file" \
+              || { echo "::error file=$file::version is not $tag"; exit 1; }
+          done
+          grep -q "^## ${tag} " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no '## ${tag} ' section"; exit 1; }
+          recipe=recipes/tosca/laminate-vm.yaml
+          for pattern in "template_version: \"${tag}\"" "default: \"${tag}\"" "/v${tag}/recipes/tosca/laminate.yml"; do
+            grep -qF "$pattern" "$recipe" || { echo "::error file=$recipe::'$pattern' not found"; exit 1; }
+          done
+          grep -qF "laminate_version: \"${tag}\"" recipes/tosca/laminate.yml \
+            || { echo "::error file=recipes/tosca/laminate.yml::laminate_version is not $tag"; exit 1; }
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+
+  dist:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  image:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        variant:
+          - {suffix: "", extras: "--extra api --extra validate --extra ray", alias: latest}
+          - {suffix: "-slim", extras: "--extra api --extra validate", alias: slim}
+    env:
+      TAG: ${{ needs.check.outputs.version }}${{ matrix.variant.suffix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE }}:${{ env.TAG }}
+          build-args: EXTRAS=${{ matrix.variant.extras }}
+          labels: org.opencontainers.image.version=${{ needs.check.outputs.version }}
+      - name: Smoke test
+        run: docker run --rm "$IMAGE:$TAG" --version
+      - name: Scan for vulnerabilities (fail on fixable critical)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: SBOM (SPDX)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
+          format: spdx-json
+          output: laminate-${{ env.TAG }}.spdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom${{ matrix.variant.suffix }}
+          path: laminate-${{ env.TAG }}.spdx.json
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push
+        run: |
+          docker tag "$IMAGE:$TAG" "$IMAGE:${{ matrix.variant.alias }}"
+          docker push "$IMAGE:$TAG"
+          docker push "$IMAGE:${{ matrix.variant.alias }}"
+          docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$TAG" >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    needs: [check, dist, image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Release notes from the CHANGELOG
+        run: awk -v v="## ${VERSION} " 'index($0, v) == 1 {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+      - name: Publish the GitHub release
+        run: |
+          cp recipes/tosca/laminate-vm.yaml "assets/laminate-vm-${VERSION}.tosca.yaml"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "laminate ${VERSION}" --notes-file notes.md assets/*

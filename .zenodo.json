@@ -1,0 +1,48 @@
+{
+  "title": "laminate: dataset folders and PostgreSQL databases to Croissant 1.1",
+  "upload_type": "software",
+  "description": "<p>laminate profiles a folder of data files (CSV, TSV, Excel, JSON, JSON Lines, PDF, text) and PostgreSQL or TimescaleDB databases into Croissant 1.1 metadata with the DataGEMS profile extension (https://datagems.eu/ns/): file and table structure, column types and statistics, and document profiles. It runs locally, uses no LLM and makes no network calls at run time. It is a standalone cut of the DataGEMS dataset profiler, released as an EOSC recipe.</p><p>laminate is developed in the DataGEMS project, which has received funding from the European Union's Horizon Europe research and innovation programme under grant agreement No 101188416. Views and opinions expressed are those of the authors only and do not necessarily reflect those of the European Union or the European Commission. Neither the European Union nor the granting authority can be held responsible for them.</p>",
+  "creators": [
+    {
+      "name": "Xydas, Mike",
+      "affiliation": "Athena Research Center",
+      "orcid": "0000-0002-8057-7023"
+    },
+    {
+      "name": "DataGEMS contributors"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "croissant",
+    "dataset metadata",
+    "data profiling",
+    "JSON-LD",
+    "FAIR",
+    "EOSC",
+    "DataGEMS"
+  ],
+  "grants": [
+    {
+      "id": "10.13039/501100000780::101188416"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/datagems-eosc/eosc-croissant-laminate",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://datagems-eosc.github.io/eosc-croissant-laminate/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/datagems-eosc/dg-dataset-profiler",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}

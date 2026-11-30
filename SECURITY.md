@@ -2,9 +2,10 @@
 
 ## Reporting a vulnerability
 
-Report vulnerabilities privately through GitHub: **Security → Report a vulnerability** on
-[datagems-eosc/laminate](https://github.com/datagems-eosc/laminate/security/advisories/new). Please don't open a public
-issue. We aim to acknowledge reports within 5 working days.
+Report vulnerabilities privately, either through GitHub (**Security → Report a vulnerability** on
+[datagems-eosc/eosc-croissant-laminate](https://github.com/datagems-eosc/eosc-croissant-laminate/security/advisories/new))
+or by e-mail to the security contact, **mxydas@athenarc.gr**. Please don't open a public issue. We aim to
+acknowledge reports within 5 working days.
 
 ## Supported versions
 

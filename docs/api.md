@@ -4,7 +4,7 @@
 running the command line. It is optional: install the `api` extra.
 
 ```bash
-pip install "croissant-laminate[api,validate] @ git+https://github.com/datagems-eosc/laminate"
+pip install "croissant-laminate[api,validate] @ git+https://github.com/datagems-eosc/eosc-croissant-laminate"
 laminate serve                    # http://127.0.0.1:8000, interactive docs at /docs
 ```
 

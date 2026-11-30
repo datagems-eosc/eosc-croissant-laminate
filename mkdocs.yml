@@ -1,8 +1,8 @@
 site_name: laminate
 site_description: Any dataset folder or PostgreSQL database to Croissant 1.1, with the DataGEMS profile extension
-site_url: https://datagems-eosc.github.io/laminate/
-repo_url: https://github.com/datagems-eosc/laminate/
-repo_name: datagems-eosc/laminate
+site_url: https://datagems-eosc.github.io/eosc-croissant-laminate/
+repo_url: https://github.com/datagems-eosc/eosc-croissant-laminate/
+repo_name: datagems-eosc/eosc-croissant-laminate
 edit_uri: edit/main/docs/
 docs_dir: docs
 strict: true
@@ -26,12 +26,14 @@ nav:
       - Relation to the DataGEMS profiler: profile/dataset-profiler.md
   - Operations:
       - Deployment: deployment.md
+      - EOSC EU Node: eosc.md
       - Data handling and privacy: data-handling.md
       - Troubleshooting: troubleshooting.md
   - API reference:
       - OpenAPI: openapi.md
   - Development: development.md
   - FAQ: faq.md
+  - Support and maintenance: support.md
   - License: license.md
   - DataGEMS: https://datagems-eosc.github.io/
 

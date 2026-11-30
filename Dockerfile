@@ -41,7 +41,7 @@ WORKDIR /home/laminate
 
 LABEL org.opencontainers.image.title="laminate" \
       org.opencontainers.image.description="Dataset folders and PostgreSQL databases to Croissant 1.1 with the DataGEMS profile extension" \
-      org.opencontainers.image.source="https://github.com/datagems-eosc/laminate" \
+      org.opencontainers.image.source="https://github.com/datagems-eosc/eosc-croissant-laminate" \
       org.opencontainers.image.licenses="MIT"
 
 ENTRYPOINT ["laminate"]

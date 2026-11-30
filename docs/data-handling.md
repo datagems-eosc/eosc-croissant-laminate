@@ -94,7 +94,7 @@ message from a file parser or from the database can quote a short piece of the d
 
 If you offer laminate to others, you can adapt this text:
 
-> This service uses laminate (MIT-licensed open-source software, https://github.com/datagems-eosc/laminate) to
+> This service uses laminate (MIT-licensed open-source software, https://github.com/datagems-eosc/eosc-croissant-laminate) to
 > generate dataset metadata. Files you upload are processed only on [deployer]'s infrastructure in
 > [location]. They are deleted when processing ends, and the generated profile is deleted after [24 hours].
 > The profile includes sample values from your data. No data is sent to third parties, including the

@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests are welcome on [datagems-eosc/laminate](https://github.com/datagems-eosc/laminate).
+Issues and pull requests are welcome on [datagems-eosc/eosc-croissant-laminate](https://github.com/datagems-eosc/eosc-croissant-laminate).
 
 ## Set up
 

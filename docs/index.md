@@ -65,7 +65,7 @@ laminate is not the only way to get Croissant. Pick the tool that fits:
 </div>
 
 ```bash
-pip install "croissant-laminate[validate] @ git+https://github.com/datagems-eosc/laminate"
+pip install "croissant-laminate[validate] @ git+https://github.com/datagems-eosc/eosc-croissant-laminate"
 laminate bake ./my-dataset -o croissant.jsonld --license CC-BY-4.0
 ```
 

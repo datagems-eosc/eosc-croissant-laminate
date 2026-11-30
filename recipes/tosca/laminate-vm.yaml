@@ -1,0 +1,116 @@
+tosca_definitions_version: tosca_simple_yaml_1_0
+
+imports:
+  - grycap_custom_types: https://raw.githubusercontent.com/grycap/tosca/main/custom_types.yaml
+
+metadata:
+  template_version: "0.2.0"
+  template_name: laminate
+  display_name: Profile datasets into Croissant 1.1 with laminate
+  template_author: DataGEMS (https://github.com/datagems-eosc/eosc-croissant-laminate)
+
+description: >
+  Deploys a VM with laminate, which profiles dataset folders (CSV, TSV, Excel, JSON, JSON Lines, PDF, text) and
+  PostgreSQL databases into Croissant 1.1 metadata with the DataGEMS profile extension. Log in with SSH and run
+  "laminate bake <folder> -o croissant.jsonld". Nothing is exposed to the internet except SSH; the optional HTTP API
+  listens on 127.0.0.1 only (use an SSH tunnel). laminate uses no LLM and makes no network calls while it runs.
+
+topology_template:
+
+  inputs:
+    num_cpus:
+      type: integer
+      description: Number of virtual CPUs for the VM
+      default: 4
+      constraints:
+        - valid_values: [ 2, 4, 8, 16, 32 ]
+    mem_size:
+      type: scalar-unit.size
+      description: Memory for the VM (about 4 GB per parallel worker is comfortable for large files)
+      default: 16 GB
+      constraints:
+        - valid_values: [ 8 GB, 16 GB, 32 GB, 64 GB, 128 GB ]
+    disk_size:
+      type: scalar-unit.size
+      description: Size of the root disk (holds the image, about 1 GB, and the scratch space)
+      default: 50 GB
+      constraints:
+        - valid_values: [ 20 GB, 50 GB, 100 GB, 200 GB ]
+    storage_size:
+      type: scalar-unit.size
+      description: Size of an extra disk for your datasets, mounted at /mnt/data (0 for none)
+      default: 0 GB
+      constraints:
+        - valid_values: [ 0 GB, 50 GB, 100 GB, 200 GB, 500 GB, 1 TB, 2 TB ]
+
+    laminate_version:
+      type: string
+      description: laminate release to install (an image tag of ghcr.io/datagems-eosc/eosc-croissant-laminate)
+      default: "0.2.0"
+      required: yes
+    laminate_api:
+      type: boolean
+      description: Also run the HTTP API on 127.0.0.1:8000 (reach it with an SSH tunnel; it has no authentication)
+      default: false
+      constraints:
+        - valid_values: [ false, true ]
+
+  node_templates:
+
+    laminate:
+      type: tosca.nodes.SoftwareComponent
+      requirements:
+        - host: laminate_node
+      artifacts:
+        docker_role:
+          file: grycap.docker
+          type: tosca.artifacts.AnsibleGalaxy.role
+      interfaces:
+        Standard:
+          configure:
+            implementation: https://raw.githubusercontent.com/datagems-eosc/eosc-croissant-laminate/v0.2.0/recipes/tosca/laminate.yml
+            inputs:
+              laminate_version: { get_input: laminate_version }
+              laminate_api: { get_input: laminate_api }
+              laminate_data_dir: /mnt/data
+
+    laminate_node:
+      type: tosca.nodes.indigo.Compute
+      capabilities:
+        endpoint:
+          properties:
+            network_name: PUBLIC
+            ports:
+              ssh:
+                protocol: tcp
+                source: 22
+        host:
+          properties:
+            num_cpus: { get_input: num_cpus }
+            mem_size: { get_input: mem_size }
+            disk_size: { get_input: disk_size }
+        os:
+          properties:
+            type: linux
+            distribution: ubuntu
+      requirements:
+        - local_storage:
+            node: laminate_data
+            capability: tosca.capabilities.Attachment
+            relationship:
+              type: tosca.relationships.AttachesTo
+              properties:
+                location: /mnt/data
+
+    laminate_data:
+      type: tosca.nodes.BlockStorage
+      properties:
+        size: { get_input: storage_size }
+
+  outputs:
+    node_ip:
+      value: { get_attribute: [ laminate_node, public_address, 0 ] }
+    node_creds:
+      value: { get_attribute: [ laminate_node, endpoint, credential, 0 ] }
+    usage:
+      value: "ssh in, then: laminate bake /mnt/data/<folder> -o croissant.jsonld   (laminate --help; docs: https://datagems-eosc.github.io/eosc-croissant-laminate/)"

@@ -1,0 +1,38 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "laminate",
+  "alternateName": "croissant-laminate",
+  "description": "Profiles a folder of data files (CSV, TSV, Excel, JSON, JSON Lines, PDF, text) and PostgreSQL or TimescaleDB databases into Croissant 1.1 metadata with the DataGEMS profile extension (https://datagems.eu/ns/). Runs locally, uses no LLM and makes no network calls at run time.",
+  "version": "0.2.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/datagems-eosc/eosc-croissant-laminate",
+  "issueTracker": "https://github.com/datagems-eosc/eosc-croissant-laminate/issues",
+  "readme": "https://github.com/datagems-eosc/eosc-croissant-laminate#readme",
+  "url": "https://datagems-eosc.github.io/eosc-croissant-laminate/",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python 3.10-3.13",
+  "operatingSystem": "Linux",
+  "applicationCategory": "Data management",
+  "keywords": ["croissant", "dataset metadata", "data profiling", "JSON-LD", "FAIR", "EOSC", "DataGEMS"],
+  "developmentStatus": "active",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-8057-7023",
+      "givenName": "Mike",
+      "familyName": "Xydas",
+      "email": "mxydas@athenarc.gr",
+      "affiliation": {"@type": "Organization", "name": "Athena Research Center"}
+    },
+    {"@type": "Organization", "name": "DataGEMS contributors"}
+  ],
+  "maintainer": {"@id": "https://orcid.org/0000-0002-8057-7023"},
+  "funding": {
+    "@type": "Grant",
+    "identifier": "101188416",
+    "name": "DataGEMS: Data Discovery Platform with Generalized Exploratory, Management, and Search Capabilities",
+    "funder": {"@type": "Organization", "name": "European Commission", "@id": "https://ror.org/00k4n6c32"}
+  },
+  "softwareRequirements": "https://github.com/datagems-eosc/eosc-croissant-laminate/blob/main/pyproject.toml"
+}

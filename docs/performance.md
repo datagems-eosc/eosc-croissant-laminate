@@ -1,7 +1,7 @@
 # Performance
 
 Measured on 2026-11-22 with laminate 0.2.0, on a laptop: AMD Ryzen 7 5800H (8 cores, 16 threads), 14 GB RAM, SSD;
-Python 3.12, pandas 3.1, numpy 2.5. The script is [`bench/bench.py`](https://github.com/datagems-eosc/laminate/blob/main/bench/bench.py);
+Python 3.12, pandas 3.1, numpy 2.5. The script is [`bench/bench.py`](https://github.com/datagems-eosc/eosc-croissant-laminate/blob/main/bench/bench.py);
 the raw results are in `bench/results/`. "Peak memory" is the peak resident memory of the laminate process (for
 Ray, the driver; workers are separate processes).
 
